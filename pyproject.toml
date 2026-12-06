@@ -1,0 +1,15 @@
+[project]
+name = "bravikron-nodes"
+description = "Bravikron Labs custom nodes for item prompts and transparent RPG icon PNG exports."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = ["numpy", "Pillow", "scipy"]
+
+[project.urls]
+Repository = "https://github.com/Bravikron/ComfyUI-Bravikron-Nodes"
+Homepage = "https://bravikron.com"
+"Bug Tracker" = "https://github.com/Bravikron/ComfyUI-Bravikron-Nodes/issues"
+
+[tool.comfy]
+PublisherId = "bravikron"
+DisplayName = "Bravikron Nodes"

@@ -1,0 +1,14 @@
+# Third-party notices
+
+ComfyUI and the following dependencies are installed separately. The node repository ships Bravikron’s Python source. The model artifacts below are for the separate RPG Icon Generator workflow and are installed independently.
+
+| Component | Upstream license and source |
+| --- | --- |
+| ComfyUI and frontend | GPL-3.0. [ComfyUI license](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE) · [Frontend](https://github.com/Comfy-Org/ComfyUI_frontend) |
+| FLUX.2 Klein 4B distilled FP8 | Apache-2.0. [Black Forest Labs model card](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8) |
+| FLUX.2 VAE and Qwen3 4B splits | Apache-2.0 as listed by the model distributors. [Comfy Org package](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B) · [Qwen model card](https://huggingface.co/Qwen/Qwen3-4B) |
+| Python | Python Software Foundation license. [Python license](https://docs.python.org/3/license.html) |
+| PyTorch, NumPy and SciPy | BSD-style terms with their respective upstream notices. NumPy 2.5.5 also lists 0BSD, MIT, Zlib and CC0-1.0. [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) · [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
+| Pillow | MIT-CMU for Pillow 13.0.0, with upstream bundled-library notices where applicable. [Pillow license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
+
+See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the node source terms. Earlier license grants remain in effect for copies received under those grants.
