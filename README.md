@@ -12,7 +12,7 @@ Bravikron Labs custom nodes for ComfyUI. The first release supplies the item pro
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.0.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v1.0.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 
@@ -26,6 +26,6 @@ The original workflow was validated with ComfyUI 0.47.0, frontend 1.61.13, Pytho
 
 ## License and links
 
-Copyright © 2026 Bravikron Labs. The node source is distributed under [GPL-3.0](LICENSE). Earlier license grants remain in effect for copies received under those grants. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 Bravikron Labs. The original Bravikron node source is distributed under the [MIT License](LICENSE), matching the current Civitai workflow archive. Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms. See the [v1.0.0 release](https://github.com/Bravikron/ComfyUI-Bravikron-Nodes/releases/tag/v1.0.0) for its original GPL-3.0 distribution. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 [Bravikron Labs website](https://bravikron.com) · [Bravikron on GitHub](https://github.com/Bravikron) · [RPG Icon Generator workflow on Civitai](https://civitai.com/models/3075741/bravikron-rpg-icon-generator-true-alpha-png?modelVersionId=3505154)

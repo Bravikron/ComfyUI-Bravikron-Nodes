@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bravikron Labs
+# SPDX-License-Identifier: MIT
+
 """Public controls and release exporter for the IconForge v1.0 workflow."""
 from pathlib import Path
 import re

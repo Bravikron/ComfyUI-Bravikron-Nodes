@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Synchronize the original Bravikron node source with the MIT-licensed Civitai distribution. Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.
+- Runtime code and workflow interfaces are unchanged.
+
 ## 1.0.0
 
 - Initial standalone release of the item description and true-alpha PNG export nodes.

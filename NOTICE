@@ -1,8 +1,8 @@
 Bravikron RPG Icon Generator custom nodes
 Copyright (c) 2026 Bravikron Labs
 
-The Python source files __init__.py and matte.py in this directory are
-distributed under the GNU General Public License, version 3. See LICENSE
-for the complete license text. The freeware workflow resale restriction
-does not apply to these source files or restrict rights granted by the GPL.
+The Python source files __init__.py and matte.py in this directory are original
+work, released under the MIT License. See the LICENSE file at the root of this
+repository for the full text. No code is copied or adapted from GPL-licensed projects.
 
+Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.

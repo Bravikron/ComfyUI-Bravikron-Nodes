@@ -2,9 +2,6 @@ name: Publish to Comfy Registry
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [pyproject.toml]
 
 permissions:
   contents: read
@@ -16,10 +13,10 @@ jobs:
   publish:
     if: github.repository == 'Bravikron/ComfyUI-Bravikron-Nodes' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      REGISTRY_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
     steps:
       - name: Require Registry publishing credentials
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
         if: env.REGISTRY_TOKEN == ''
         run: |
           echo "::error::Set the REGISTRY_ACCESS_TOKEN repository secret for the bravikron publisher."
@@ -31,5 +28,5 @@ jobs:
       - name: Publish to Comfy Registry
         uses: Comfy-Org/publish-node-action@d2366e7abb6ab16f3bb03e3520ae25c8cf749bc9
         with:
-          personal_access_token: ${{ env.REGISTRY_TOKEN }}
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
           skip_checkout: 'true'

@@ -1,7 +1,7 @@
 [project]
 name = "bravikron-nodes"
 description = "Bravikron Labs custom nodes for item prompts and transparent RPG icon PNG exports."
-version = "1.0.0"
+version = "1.0.1"
 license = { file = "LICENSE" }
 dependencies = ["numpy", "Pillow", "scipy"]
 

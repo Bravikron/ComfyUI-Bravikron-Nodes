@@ -11,4 +11,4 @@ ComfyUI and the following dependencies are installed separately. The node reposi
 | PyTorch, NumPy and SciPy | BSD-style terms with their respective upstream notices. NumPy 2.5.5 also lists 0BSD, MIT, Zlib and CC0-1.0. [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) · [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
 | Pillow | MIT-CMU for Pillow 13.0.0, with upstream bundled-library notices where applicable. [Pillow license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
 
-See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the node source terms. Earlier license grants remain in effect for copies received under those grants.
+The original Bravikron node source is distributed under the [MIT License](LICENSE). It calls ComfyUI’s standard `folder_paths` helper. ComfyUI and the separately installed dependencies retain their upstream licenses. See [NOTICE](NOTICE). Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.

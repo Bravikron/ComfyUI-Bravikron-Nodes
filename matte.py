@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bravikron Labs
+# SPDX-License-Identifier: MIT
+
 """Chroma-key matte, spill removal and premultiplied resizing for IconForge."""
 from pathlib import Path
 import numpy as np
