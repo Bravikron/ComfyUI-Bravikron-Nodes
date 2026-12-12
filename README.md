@@ -1,18 +1,34 @@
 # ComfyUI Bravikron Nodes
 
-Bravikron Labs custom nodes for ComfyUI. The first release supplies the item prompt and transparent PNG exporter used by Bravikron RPG Icon Generator.
+Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transparent PNG exporter used by Bravikron RPG Icon Generator, and the Film Finish node for film looks.
 
 | Node | Behavior |
 | --- | --- |
 | **Bravikron RPG Icons · Item Description** (`IconForgeItemPrompt`) | Combines an item description with a fixed style and magenta-background prompt. |
 | **Bravikron RPG Icons · Padding and PNG Export** (`IconForgeReleaseExport`) | Accepts one 768 × 768 image on a uniform magenta background. Extracts the silhouette, removes magenta spill and writes true-alpha RGBA PNGs. Choose 32, 64, 128, 256, 512, the 768 master, or all sizes. Outputs go to `ComfyUI/output/IconForge/`. |
+| **Bravikron Film Finish** (`BravikronFilmFinish`) | CPU film look on any image: Retro Film or Instant Film, with strength, grain on/off and, for Instant Film, a white card frame on/off. The Retro Film flash scene needs a depth map. |
+
+## Film Finish
+
+Connect any image to `images`. The node runs on the CPU and gives the same result for the same input and seed.
+
+| Input | Values | Notes |
+| --- | --- | --- |
+| `mode` | Retro Film, Instant Film | |
+| `strength` | 0.0 to 1.0 | 0 keeps the original colours. With Instant Film and `frame` on, 0 adds only the card. |
+| `grain` | on, off | |
+| `frame` | on, off | Instant Film only: square crop on a white card. Off keeps the image size. |
+| `scene` | auto, flash, day, night | Retro Film only. `auto` uses flash when depth is connected, otherwise day. |
+| `crop_top` | 0.0 to 1.0 | Where the square crop sits on portrait images. |
+| `seed` | integer | Grain and paper texture. |
+| `depth` (optional) | IMAGE, near = bright | Needed for the flash scene, for example from Depth Anything 3 Mono Large (Apache-2.0). No model is bundled. |
 
 ## Install
 
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.0.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v1.1.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 

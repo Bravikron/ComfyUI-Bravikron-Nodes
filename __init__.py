@@ -106,10 +106,47 @@ class IconForgeReleaseExport:
                                    "type": "output"}]}}
 
 
-NODE_CLASS_MAPPINGS = {"IconForgeItemPrompt": IconForgeItemPrompt, "IconForgeReleaseExport": IconForgeReleaseExport}
+class BravikronFilmFinish:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "images": ("IMAGE",),
+            "mode": (["Retro Film", "Instant Film"],),
+            "strength": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05}),
+            "grain": ("BOOLEAN", {"default": True}),
+            "frame": ("BOOLEAN", {"default": True, "tooltip": "Instant Film: square crop on a white card."}),
+            "scene": (["auto", "flash", "day", "night"], {"tooltip": "Retro Film. auto = flash with depth, else day."}),
+            "crop_top": ("FLOAT", {"default": .15, "min": 0.0, "max": 1.0, "step": .01,
+                                   "tooltip": "Instant Film frame: square crop position on portrait images."}),
+            "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff}),
+        }, "optional": {"depth": ("IMAGE", {"tooltip": "Retro flash scene: depth map, near = bright."})}}
+
+    RETURN_TYPES = ("IMAGE",)
+    FUNCTION = "finish"
+    CATEGORY = "image/Bravikron"
+
+    def finish(self, images, mode, strength, grain, frame, scene, crop_top, seed, depth=None):
+        import torch
+        from . import film  # needs OpenCV; imported here so the icon nodes load without it
+        results = []
+        for i, image in enumerate(images):
+            bgr = (image.detach().cpu().numpy()[..., 2::-1].clip(0, 1) * 255 + .5).astype(np.uint8)
+            rng = np.random.default_rng(seed + i)
+            if mode == film.RETRO:
+                near = None if depth is None else depth[min(i, len(depth) - 1)].detach().cpu().numpy()[..., 0]
+                out = film.retro(bgr, rng, scene, near, strength, grain)
+            else:
+                out = film.instant(bgr, rng, strength, grain, frame, crop_top)
+            results.append(torch.from_numpy(out[..., ::-1].astype(np.float32) / 255))
+        return (torch.stack(results),)
+
+
+NODE_CLASS_MAPPINGS = {"IconForgeItemPrompt": IconForgeItemPrompt, "IconForgeReleaseExport": IconForgeReleaseExport,
+                       "BravikronFilmFinish": BravikronFilmFinish}
 NODE_DISPLAY_NAME_MAPPINGS = {
     "IconForgeItemPrompt": "Bravikron RPG Icons · Item Description",
     "IconForgeReleaseExport": "Bravikron RPG Icons · Padding and PNG Export",
+    "BravikronFilmFinish": "Bravikron Film Finish",
 }
 
 

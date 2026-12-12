@@ -1,9 +1,9 @@
 [project]
 name = "bravikron-nodes"
-description = "Bravikron Labs custom nodes for item prompts and transparent RPG icon PNG exports."
-version = "1.0.1"
+description = "Bravikron Labs custom nodes: CPU film looks (Film Finish), item prompts and transparent RPG icon PNG exports."
+version = "1.1.0"
 license = { file = "LICENSE" }
-dependencies = ["numpy", "Pillow", "scipy"]
+dependencies = ["numpy", "Pillow", "scipy", "opencv-python-headless"]
 
 [project.urls]
 Repository = "https://github.com/Bravikron/ComfyUI-Bravikron-Nodes"

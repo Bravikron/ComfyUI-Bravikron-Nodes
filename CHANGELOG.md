@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New node **Bravikron Film Finish** (`BravikronFilmFinish`): deterministic Retro Film and Instant Film looks on the CPU, with strength, grain, frame and scene controls and an optional depth input.
+- New dependency: `opencv-python-headless`. It is imported only when Film Finish runs.
+- The RPG icon nodes are unchanged.
+
 ## 1.0.1
 
 - Synchronize the original Bravikron node source with the MIT-licensed Civitai distribution. Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.

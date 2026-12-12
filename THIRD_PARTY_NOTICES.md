@@ -9,6 +9,8 @@ ComfyUI and the following dependencies are installed separately. The node reposi
 | FLUX.2 VAE and Qwen3 4B splits | Apache-2.0 as listed by the model distributors. [Comfy Org package](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B) · [Qwen model card](https://huggingface.co/Qwen/Qwen3-4B) |
 | Python | Python Software Foundation license. [Python license](https://docs.python.org/3/license.html) |
 | PyTorch, NumPy and SciPy | BSD-style terms with their respective upstream notices. NumPy 2.5.5 also lists 0BSD, MIT, Zlib and CC0-1.0. [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) · [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
+| OpenCV (`opencv-python-headless`) | Apache-2.0 for OpenCV; the wheels ship further notices. [opencv-python](https://github.com/opencv/opencv-python) |
+| Depth Anything 3 Mono Large (optional, not bundled) | Apache-2.0 as listed on its [model card](https://huggingface.co/depth-anything/DA3MONO-LARGE). Used only to make the depth input of Film Finish. |
 | Pillow | MIT-CMU for Pillow 13.0.0, with upstream bundled-library notices where applicable. [Pillow license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
 
 The original Bravikron node source is distributed under the [MIT License](LICENSE). It calls ComfyUI’s standard `folder_paths` helper. ComfyUI and the separately installed dependencies retain their upstream licenses. See [NOTICE](NOTICE). Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.
