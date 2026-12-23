@@ -1,37 +1,114 @@
 # ComfyUI Bravikron Nodes
 
-Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transparent PNG exporter used by Bravikron RPG Icon Generator, the Film Finish node for film looks, and the Pixel Grid Cleaner node for game-ready pixel art.
+Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transparent PNG exporter used by Bravikron RPG Icon Generator, the Film Finish node for film looks, the Pixel Grid Cleaner node for game-ready pixel art, and the Card Maker nodes for printable collectible cards.
 
 | Node | Behavior |
 | --- | --- |
 | **Bravikron RPG Icons · Item Description** (`IconForgeItemPrompt`) | Combines an item description with a fixed style and magenta-background prompt. |
 | **Bravikron RPG Icons · Padding and PNG Export** (`IconForgeReleaseExport`) | Accepts one 768 × 768 image on a uniform magenta background. Extracts the silhouette, removes magenta spill and writes true-alpha RGBA PNGs. Choose 32, 64, 128, 256, 512, the 768 master, or all sizes. Outputs go to `ComfyUI/output/IconForge/`. |
 | **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`) | Turns generated pixel art into a true-size sprite, for example 32 × 32, with one colour per pixel and a transparent background. |
+| **Bravikron Card List** (`BravikronCardList`) | Reads a text list of cards and writes one prompt and one seed per card. |
+| **Bravikron Card Maker** (`BravikronCardMaker`) | Draws finished collectible cards, a card back, 3 x 3 print sheets and a shine animation on the CPU. Works with generated or your own pictures. |
 | **Bravikron Film Finish** (`BravikronFilmFinish`) | CPU film look on any image: Retro Film or Instant Film, with strength, grain on/off and, for Instant Film, a white card frame on/off. The Retro Film flash scene needs a depth map. |
 
-## Card Maker (local test)
+## Card Maker
 
-Two nodes turn a text list into a matching set of collectible cards. Write one card per line:
+Two nodes turn a text list into a matching set of collectible cards, a card back and print sheets.
 
-`Name | Rarity | Attack | Defense | Card text | Picture prompt`
+### The list
 
-Rarity is Common, Rare, Epic or Legendary. Attack and Defense are whole numbers from 0 to 999. Empty lines and lines starting with `#` are ignored. A bad line stops the run with its line number and the reason.
+One card per line, six fields separated by `|`:
 
-**Bravikron Card List** (`BravikronCardList`) adds the LoRA trigger and a shared style to every picture prompt. Connect `prompts` to the text encoder and `seeds` to the sampler: one run makes all pictures, one at a time.
+```text
+Name | Rarity | Attack | Defense | Card text | Picture prompt
+Old Mossback | Common | 1 | 9 | He has been standing guard since before the castle was built. | a green turtle with a mossy shell
+Queen Marigold | Legendary | 12 | 10 | When she roars, the whole forest blooms. | a lioness queen with a crown of flowers
+```
 
-**Bravikron Card Maker** (`BravikronCardMaker`) takes the pictures and `cards`. It also works with ready pictures and no model, one picture per card in the order of the list. It runs on the CPU and saves everything in a new folder inside `ComfyUI/output/`.
+- Rarity is Common, Rare, Epic or Legendary. It sets the metal, the gem and the ornaments.
+- Attack and Defense are whole numbers from 0 to 999.
+- Card text may be empty. The other fields may not.
+- Empty lines and lines starting with `#` are ignored.
+- Names and texts can use Latin and Cyrillic letters. They shrink and wrap to fit. A long name gets two lines and a taller banner.
+- A bad line, or a name that is still too long, stops the run with its line number and the reason.
+
+Two ready lists with nine cards each are in [`card_lists/`](card_lists).
+
+### Bravikron Card List
+
+`BravikronCardList` reads the list and writes one prompt per card: trigger, picture prompt, style.
+
+| Input | Notes |
+| --- | --- |
+| `card_list` | The list above. |
+| `trigger` | Trigger word of your LoRA. Leave empty without a LoRA. |
+| `style_prompt` | Added to every picture prompt so the set looks the same. |
+| `seed` | Seed of the first card. Every next card uses the next number. |
+
+Connect `prompts` to the text encoder, `seeds` to the sampler and `cards` to the Card Maker. One run makes all pictures, one at a time.
+
+### Bravikron Card Maker
+
+`BravikronCardMaker` draws the cards on the CPU and saves everything in a new folder inside `ComfyUI/output/`: every card, the card back and the print sheets as PNG, and the shine card as WebP.
 
 | Input | Values | Notes |
 | --- | --- | --- |
+| `images` | IMAGE | One picture per card, in the order of the list. |
+| `cards` | from Card List | |
 | `frame` | Storybook, Arcane | Both are original designs drawn by code. |
 | `crop` | center, top, bottom | Part of a tall picture to keep. Pictures are never stretched. |
 | `backdrop` | auto, off | auto paints a soft background in the rarity colour when a picture has a plain white one. Only white connected to the picture edges changes. Characters without a clear outline are left alone. |
-| `paper` | A4, US Letter, A4 + US Letter | 3 x 3 sheets, 300 DPI, cards of 63.5 x 88.9 mm. Print at 100 percent. |
-| `bleed` | on, off | On: square corners, art past the card edge, gaps and cut marks at the real edge. The bleed is 2 mm, or less when nine cards do not fit; the report has the real value. Off: finished cards side by side. |
+| `paper` | A4, US Letter, A4 + US Letter | See Print and bleed. |
+| `bleed` | on, off | See Print and bleed. |
 | `shine_card` | 0 to 999 | Number of the card that gets a looping holographic WebP, 500 x 700 px. 0 = none. |
 | `filename_prefix` | text | Folder name inside the output folder. |
 
-Cards are 750 x 1050 px PNG files with transparent rounded corners. Names and texts in Latin and Cyrillic shrink and wrap to fit. A long name gets two lines and a taller banner; one that is still too long stops the run with its line number. The workflow for Krea 2 Turbo is in `workflows/`, ready card lists are in `card_lists/`. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
+Cards are 750 x 1050 px with transparent rounded corners. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
+
+### Print and bleed
+
+Sheets hold 3 x 3 cards at 300 DPI. A finished card is 63.5 x 88.9 mm. Print at 100 percent, without *fit to page*.
+
+| `bleed` | Sheet | Real bleed |
+| --- | --- | --- |
+| on | Square corners, art past the card edge, a gap between the cards and cut marks at the real edge. | 2 mm is the target, but nine cards do not leave room for it: 1.86 mm on A4, 0.76 mm on US Letter. The `report` output has the value. |
+| off | Finished cards side by side with thin cut lines. | none |
+
+The outer cards are close to the paper edge. Many home printers cannot print there, so check the preview or use a borderless setting. The sheets have not been test printed.
+
+### Use your own pictures
+
+No model is needed. Open `workflows/Bravikron_Cards_From_Your_Own_Pictures.json`:
+
+1. Upload one picture in every **Picture for card** node.
+2. Write one line per card, in the same order. The last field is not used, but it cannot be empty, so write any word:
+
+   ```text
+   Captain Whiskers | Epic | 7 | 6 | Rules the sofa and the seven pillows. | my cat
+   ```
+
+3. Press **Run**.
+
+For more cards, copy a picture node, connect it to the next free input of **Pictures in order** and add a line to the list. The number of pictures and lines must match.
+
+### Workflows
+
+| File | Needs |
+| --- | --- |
+| `Bravikron_Card_Maker_Krea2_Turbo.json` | Krea 2 Turbo and, if you like, any Krea 2 LoRA. The examples use [Chibi Sticker Style](https://civitai.com/models/3090224) and [Cozy Storybook Style](https://civitai.com/models/3089350). |
+| `Bravikron_Cards_From_Your_Own_Pictures.json` | No model. |
+
+Both use only built-in ComfyUI nodes and this package. The Krea 2 workflow made nine cards in 3 min 27 s on an RTX 5060 Ti 16 GB with ComfyUI 0.48.2 on Windows 11, with a peak of 15.2 GB of video memory in use on the whole system. Less memory was not tested.
+
+### Fonts
+
+The cards use three bundled fonts, unmodified, all under the SIL Open Font License 1.1. The licence text of each one is next to it in [`fonts/`](fonts).
+
+| Font | Used for | Licence |
+| --- | --- | --- |
+| Yeseva One | Storybook names, numbers | [YesevaOne-OFL.txt](fonts/YesevaOne-OFL.txt) |
+| Alegreya SC | Arcane names | [AlegreyaSC-OFL.txt](fonts/AlegreyaSC-OFL.txt) |
+| Alegreya Sans | Card text | [AlegreyaSans-OFL.txt](fonts/AlegreyaSans-OFL.txt) |
 
 ## Pixel Grid Cleaner
 
@@ -70,11 +147,13 @@ Connect any image to `images`. The node runs on the CPU and gives the same resul
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.2.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v1.3.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 
-Use the Python interpreter that runs ComfyUI. If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations. Restart ComfyUI and look under **image → Bravikron**.
+Use the Python interpreter that runs ComfyUI. NumPy, Pillow and SciPy already come with ComfyUI. The only extra package is `opencv-python-headless`, and only Film Finish uses it: every other node loads and works without it.
+
+If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations. Restart ComfyUI and look under **image → Bravikron**.
 
 When the package is listed in ComfyUI Manager, search for **Bravikron Nodes** or `bravikron-nodes`, install it and restart ComfyUI. See [ComfyUI Registry publishing and Manager integration](https://docs.comfy.org/registry/publishing).
 

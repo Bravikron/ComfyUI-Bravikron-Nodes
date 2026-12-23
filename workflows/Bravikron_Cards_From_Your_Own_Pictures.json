@@ -1,0 +1,493 @@
+{
+ "id": "5b7d1f0e-6a55-4a53-9d0c-ca2d3a4e0002",
+ "revision": 0,
+ "last_node_id": 21,
+ "last_link_id": 6,
+ "nodes": [
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    560,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Start here",
+   "widgets_values": [
+    "## Cards from your own pictures\n\nNo model, no LoRA. Everything runs on the CPU.\n\n1. Upload a picture in every **Picture for card** node.\n2. Write one line per card, in the same order.\n3. Press **Run**.\n\n`Name | Rarity | Attack | Defense | Card text | Picture prompt`\n\nThe last field is not used here, but it cannot be empty. Write any word, for example the file name."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 1,
+   "type": "BravikronCardList",
+   "pos": [
+    40,
+    450
+   ],
+   "size": [
+    560,
+    530
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "prompts",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "seeds",
+     "type": "INT",
+     "links": []
+    },
+    {
+     "name": "cards",
+     "type": "BRAVIKRON_CARDS",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BravikronCardList"
+   },
+   "title": "2. YOUR CARDS",
+   "widgets_values": [
+    "# Name | Rarity | Attack | Defense | Card text | Picture prompt\nFirst Card | Common | 2 | 5 | Put your own words here. | picture 1\nSecond Card | Epic | 7 | 6 | The order of the pictures is the order of the lines. | picture 2\nThird Card | Legendary | 10 | 12 | A legendary card gets the richest frame. | picture 3",
+    "",
+    "",
+    1,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "card_list": "# Name | Rarity | Attack | Defense | Card text | Picture prompt\nFirst Card | Common | 2 | 5 | Put your own words here. | picture 1\nSecond Card | Epic | 7 | 6 | The order of the pictures is the order of the lines. | picture 2\nThird Card | Legendary | 10 | 12 | A legendary card gets the richest frame. | picture 3",
+    "trigger": "",
+    "style_prompt": "",
+    "seed": 1,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    660,
+    60
+   ],
+   "size": [
+    330,
+    285
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "Picture for card 1",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    660,
+    375
+   ],
+   "size": [
+    330,
+    285
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "Picture for card 2",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    660,
+    690
+   ],
+   "size": [
+    330,
+    285
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "Picture for card 3",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 10,
+   "type": "CreateList",
+   "pos": [
+    1040,
+    60
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "inputs.input0",
+     "type": "*",
+     "link": 1
+    },
+    {
+     "name": "inputs.input1",
+     "type": "*",
+     "link": 2
+    },
+    {
+     "name": "inputs.input2",
+     "type": "*",
+     "link": 3
+    },
+    {
+     "name": "inputs.input3",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "list",
+     "type": "*",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateList"
+   },
+   "title": "Pictures in order",
+   "widgets_values": []
+  },
+  {
+   "id": 21,
+   "type": "MarkdownNote",
+   "pos": [
+    1040,
+    250
+   ],
+   "size": [
+    300,
+    730
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "More cards",
+   "widgets_values": [
+    "**Add a card:** copy a picture node (Ctrl+C, Ctrl+V), connect it to the next free input of **Pictures in order** and add a line to the list.\n\nThe number of pictures and lines must match.\n\nOne list node takes 10 pictures. For more, connect one list node to the next one.\n\n**Best picture size:** 1120 x 1008 or close to it. Other shapes are cropped, never stretched. `crop` chooses which part of a tall picture stays.\n\n**White background:** `backdrop: auto` paints a soft colour behind the character."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 13,
+   "type": "BravikronCardMaker",
+   "pos": [
+    1400,
+    60
+   ],
+   "size": [
+    520,
+    770
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "cards",
+     "type": "BRAVIKRON_CARDS",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "cards",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "card_back",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "print_sheets",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BravikronCardMaker"
+   },
+   "title": "3. CARD MAKER",
+   "widgets_values": [
+    "Storybook",
+    "center",
+    "auto",
+    "A4",
+    true,
+    3,
+    "Bravikron_Cards/my_set"
+   ],
+   "widgets_values_named": {
+    "frame": "Storybook",
+    "crop": "center",
+    "backdrop": "auto",
+    "paper": "A4",
+    "bleed": true,
+    "shine_card": 3,
+    "filename_prefix": "Bravikron_Cards/my_set"
+   }
+  },
+  {
+   "id": 14,
+   "type": "PreviewAny",
+   "pos": [
+    1400,
+    880
+   ],
+   "size": [
+    520,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 6
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "Report",
+   "widgets_values": []
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   10,
+   1,
+   "IMAGE"
+  ],
+  [
+   3,
+   4,
+   0,
+   10,
+   2,
+   "IMAGE"
+  ],
+  [
+   4,
+   10,
+   0,
+   13,
+   0,
+   "*"
+  ],
+  [
+   5,
+   1,
+   2,
+   13,
+   1,
+   "BRAVIKRON_CARDS"
+  ],
+  [
+   6,
+   13,
+   3,
+   14,
+   0,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "2. Card list",
+   "bounding": [
+    20,
+    -10,
+    600,
+    1010
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1. Your pictures",
+   "bounding": [
+    640,
+    -10,
+    720,
+    1010
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Finished cards",
+   "bounding": [
+    1380,
+    -10,
+    560,
+    1010
+   ],
+   "color": "#8a8",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    40,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

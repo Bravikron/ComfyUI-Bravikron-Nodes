@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- New nodes **Bravikron Card List** (`BravikronCardList`) and **Bravikron Card Maker** (`BravikronCardMaker`): a text list becomes a set of collectible cards with a card back, print sheets for A4 and US Letter with bleed and cut marks, and a looping shine animation.
+- Two original frames, Storybook and Arcane, each with four rarities.
+- Two workflows: Krea 2 Turbo with any LoRA, and cards from your own pictures without a model. Two ready card lists.
+- Three bundled fonts under the SIL Open Font License 1.1.
+- No new dependencies. The other nodes are unchanged.
+
 ## 1.2.0
 
 - New node **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`): turns generated pixel art into true-size sprites with a transparent background. Finds a shifted grid, takes one colour per cell and limits the palette.

@@ -1,8 +1,12 @@
 Bravikron custom nodes
 Copyright (c) 2026 Bravikron Labs
 
-The Python source files __init__.py, matte.py and film.py in this directory are original
+The Python source files __init__.py, matte.py, film.py, pixel.py, cards.py and
+frames.py in this directory are original
 work, released under the MIT License. See the LICENSE file at the root of this
 repository for the full text. No code is copied or adapted from GPL-licensed projects.
+
+The fonts in the fonts directory are not covered by the MIT License. Each one is under the
+SIL Open Font License 1.1, with its licence text next to it.
 
 Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.
