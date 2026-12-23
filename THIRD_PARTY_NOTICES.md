@@ -1,6 +1,6 @@
 # Third-party notices
 
-ComfyUI and the following dependencies are installed separately. The node repository ships Bravikron’s Python source. The model artifacts below are for the separate RPG Icon Generator workflow and are installed independently.
+ComfyUI and the following dependencies are installed separately. The node repository ships Bravikron’s Python source and three fonts. The model artifacts below are for the separate RPG Icon Generator workflow and are installed independently.
 
 | Component | Upstream license and source |
 | --- | --- |
@@ -11,6 +11,7 @@ ComfyUI and the following dependencies are installed separately. The node reposi
 | PyTorch, NumPy and SciPy | BSD-style terms with their respective upstream notices. NumPy 2.5.5 also lists 0BSD, MIT, Zlib and CC0-1.0. [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) · [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
 | OpenCV (`opencv-python-headless`) | Apache-2.0 for OpenCV; the wheels ship further notices. [opencv-python](https://github.com/opencv/opencv-python) |
 | Depth Anything 3 Mono Large (optional, not bundled) | Apache-2.0 as listed on its [model card](https://huggingface.co/depth-anything/DA3MONO-LARGE). Used only to make the depth input of Film Finish. |
+| Yeseva One, Alegreya SC and Alegreya Sans (bundled in `fonts/`, unmodified) | SIL Open Font License 1.1. The licence text of each font is next to it in [fonts](fonts). Source: [Google Fonts](https://github.com/google/fonts) |
 | Pillow | MIT-CMU for Pillow 13.0.0, with upstream bundled-library notices where applicable. [Pillow license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
 
 The original Bravikron node source is distributed under the [MIT License](LICENSE). It calls ComfyUI’s standard `folder_paths` helper. ComfyUI and the separately installed dependencies retain their upstream licenses. See [NOTICE](NOTICE). Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.

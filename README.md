@@ -9,6 +9,28 @@ Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transpa
 | **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`) | Turns generated pixel art into a true-size sprite, for example 32 × 32, with one colour per pixel and a transparent background. |
 | **Bravikron Film Finish** (`BravikronFilmFinish`) | CPU film look on any image: Retro Film or Instant Film, with strength, grain on/off and, for Instant Film, a white card frame on/off. The Retro Film flash scene needs a depth map. |
 
+## Card Maker (local test)
+
+Two nodes turn a text list into a matching set of collectible cards. Write one card per line:
+
+`Name | Rarity | Attack | Defense | Card text | Picture prompt`
+
+Rarity is Common, Rare, Epic or Legendary. Attack and Defense are whole numbers from 0 to 999. Empty lines and lines starting with `#` are ignored. A bad line stops the run with its line number and the reason.
+
+**Bravikron Card List** (`BravikronCardList`) adds the LoRA trigger and a shared style to every picture prompt. Connect `prompts` to the text encoder and `seeds` to the sampler: one run makes all pictures, one at a time.
+
+**Bravikron Card Maker** (`BravikronCardMaker`) takes the pictures and `cards`. It also works with ready pictures and no model, one picture per card in the order of the list. It runs on the CPU and saves everything in a new folder inside `ComfyUI/output/`.
+
+| Input | Values | Notes |
+| --- | --- | --- |
+| `frame` | Storybook, Arcane | Both are original designs drawn by code. |
+| `crop` | center, top, bottom | Part of a tall picture to keep. Pictures are never stretched. |
+| `paper` | A4, US Letter, A4 + US Letter | 3 x 3 sheets, 300 DPI, cards of 63.5 x 88.9 mm. Print at 100 percent. |
+| `shine_card` | 0 to 999 | Number of the card that gets a looping holographic WebP. 0 = none. |
+| `filename_prefix` | text | Folder name inside the output folder. |
+
+Cards are 750 x 1050 px PNG files with transparent rounded corners. Names and texts in Latin and Cyrillic shrink and wrap to fit. The workflow for Krea 2 Turbo is in `workflows/`. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
+
 ## Pixel Grid Cleaner
 
 Image models draw pixel art as large soft squares, and the squares are sometimes shifted by half a cell. A plain resize then mixes neighbouring colours and leaves a tinted outline. This node looks for the grid first, takes the main colour of every cell, removes the flat background and gives a sprite in its real size.

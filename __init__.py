@@ -28,6 +28,10 @@ DEFAULT_ITEM = (
     "from the front so the rounded crown, side and face opening are plainly visible. Empty helmet only, no person, "
     "crest, lettering or symbols."
 )
+DEFAULT_CARDS = """# Name | Rarity | Attack | Defense | Card text | Picture prompt
+Bramble | Common | 3 | 6 | Guards the old oak and never forgets a friend. | a hedgehog knight with an acorn shield
+Queen Marigold | Legendary | 9 | 8 | When she roars, the whole forest blooms. | a lioness queen with a crown of flowers"""
+DEFAULT_CARD_STYLE = "one character, full body, centered, detailed fantasy scenery background, soft light, no text"
 ALL = "All five sizes + 768 master"
 EXPORT_OPTIONS = [ALL, "32", "64", "128", "256", "512", "768 master"]
 
@@ -179,14 +183,114 @@ class BravikronPixelGridCleaner:
         return small, large, "\n".join(reports)
 
 
+class BravikronCardList:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "card_list": ("STRING", {"default": DEFAULT_CARDS, "multiline": True,
+                                     "tooltip": "One card per line: Name | Rarity | Attack | Defense | Card text | "
+                                                "Picture prompt. Lines starting with # are ignored."}),
+            "trigger": ("STRING", {"default": "", "tooltip": "Trigger word of your LoRA. Goes first in every prompt."}),
+            "style_prompt": ("STRING", {"default": DEFAULT_CARD_STYLE, "multiline": True,
+                                        "tooltip": "Added to every picture prompt so the set looks the same."}),
+            "seed": ("INT", {"default": 1, "min": 0, "max": 0xffffffffffffffff,
+                             "tooltip": "Seed of the first card. Every next card uses the next number."}),
+        }}
+
+    RETURN_TYPES = ("STRING", "INT", "BRAVIKRON_CARDS")
+    RETURN_NAMES = ("prompts", "seeds", "cards")
+    OUTPUT_IS_LIST = (True, True, False)
+    FUNCTION = "read"
+    CATEGORY = "image/Bravikron"
+    DESCRIPTION = "Reads a card list. One run makes every picture, one at a time."
+
+    def read(self, card_list, trigger, style_prompt, seed):
+        from . import cards
+        data = cards.parse(card_list)
+        prompts = [", ".join(p for p in (x.strip().strip(",").strip() for x in (trigger, card["picture"], style_prompt))
+                             if p) for card in data]
+        return prompts, [(seed + i) % 2 ** 64 for i in range(len(data))], data
+
+
+class BravikronCardMaker:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "images": ("IMAGE", {"tooltip": "One picture per card, in the order of the list."}),
+            "cards": ("BRAVIKRON_CARDS",),
+            "frame": (["Storybook", "Arcane"],),
+            "crop": (["center", "top", "bottom"], {"tooltip": "Part of a tall picture to keep."}),
+            "paper": (["A4", "US Letter", "A4 + US Letter"], {"tooltip": "Print at 100 percent, without fit to page."}),
+            "shine_card": ("INT", {"default": 0, "min": 0, "max": 999,
+                                   "tooltip": "Number of the card that gets a looping holographic WebP. 0 = none."}),
+            "filename_prefix": ("STRING", {"default": "Bravikron_Cards/set"}),
+        }}
+
+    INPUT_IS_LIST = True
+    RETURN_TYPES = ("IMAGE", "IMAGE", "IMAGE", "STRING")
+    RETURN_NAMES = ("cards", "card_back", "print_sheets", "report")
+    OUTPUT_IS_LIST = (False, False, True, False)
+    FUNCTION = "make"
+    OUTPUT_NODE = True
+    CATEGORY = "image/Bravikron"
+    DESCRIPTION = "Draws finished cards, the card back and 3 x 3 print sheets, and saves them at 300 DPI."
+
+    def make(self, images, cards, frame, crop, paper, shine_card, filename_prefix):
+        import torch
+        from . import cards as maker, frames
+        frame, crop, paper, shine_card, prefix = (x[0] for x in (frame, crop, paper, shine_card, filename_prefix))
+        data, pictures = cards[0], [image for batch in images for image in batch]
+        if len(pictures) != len(data):
+            raise ValueError(f"Card Maker got {len(pictures)} pictures for {len(data)} cards. Connect one picture per "
+                             "line of the card list.")
+        if shine_card > len(data):
+            raise ValueError(f"shine_card is {shine_card}, but the list has {len(data)} cards. Use 0 for no animation.")
+        output = Path(folder_paths.get_output_directory()).resolve()
+        base = (output / prefix.strip()).resolve()
+        if output not in base.parents:
+            raise ValueError("filename_prefix must be a folder name inside the ComfyUI output folder.")
+
+        done = []
+        for card, picture in zip(data, pictures):
+            rgb = (picture.detach().cpu().numpy()[..., :3].clip(0, 1) * 255 + .5).astype(np.uint8)
+            done.append(maker.draw(card, Image.fromarray(rgb), frame, crop))
+        back = frames.back(frame)
+        pages = {f"{name.replace(' ', '_')}_{i}": page for name in maker.PAPERS if name in paper
+                 for i, page in enumerate(maker.sheets(done, name), 1)}
+
+        number = 1
+        while (run := base.with_name(f"{base.name}_{number:03}")).exists():
+            number += 1
+        run.mkdir(parents=True)
+        files = {f"card_{i:02}": card for i, card in enumerate(done, 1)} | {"card_back": back}
+        files |= {f"sheet_{name}": page for name, page in pages.items()}
+        for name, image in files.items():
+            image.save(run / f"{name}.png", dpi=(300, 300))
+        shown = [f"{name}.png" for name in files]
+        if shine_card:
+            loop = maker.shine(done[shine_card - 1])
+            shown.append(f"shine_{shine_card:02}.webp")
+            loop[0].save(run / shown[-1], save_all=True, append_images=loop[1:], duration=70, loop=0, quality=82)
+
+        def tensor(items):
+            return torch.from_numpy(np.stack([np.asarray(x) for x in items]).astype(np.float32) / 255)
+        report = f"{len(done)} card{'s' * (len(done) > 1)}, {len(pages)} print sheet{'s' * (len(pages) > 1)}\n{run}"
+        folder = run.relative_to(output).as_posix()
+        return {"ui": {"images": [{"filename": f, "subfolder": folder, "type": "output"} for f in shown]},
+                "result": (tensor(done), tensor([back]), [tensor([p]) for p in pages.values()], report)}
+
+
 NODE_CLASS_MAPPINGS = {"IconForgeItemPrompt": IconForgeItemPrompt, "IconForgeReleaseExport": IconForgeReleaseExport,
                        "BravikronFilmFinish": BravikronFilmFinish,
-                       "BravikronPixelGridCleaner": BravikronPixelGridCleaner}
+                       "BravikronPixelGridCleaner": BravikronPixelGridCleaner,
+                       "BravikronCardList": BravikronCardList, "BravikronCardMaker": BravikronCardMaker}
 NODE_DISPLAY_NAME_MAPPINGS = {
     "IconForgeItemPrompt": "Bravikron RPG Icons · Item Description",
     "IconForgeReleaseExport": "Bravikron RPG Icons · Padding and PNG Export",
     "BravikronFilmFinish": "Bravikron Film Finish",
     "BravikronPixelGridCleaner": "Bravikron Pixel Grid Cleaner",
+    "BravikronCardList": "Bravikron Card List",
+    "BravikronCardMaker": "Bravikron Card Maker",
 }
 
 
