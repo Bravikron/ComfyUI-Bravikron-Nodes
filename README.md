@@ -155,7 +155,7 @@ Use the Python interpreter that runs ComfyUI. NumPy, Pillow and SciPy already co
 
 If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations. Restart ComfyUI and look under **image → Bravikron**.
 
-When the package is listed in ComfyUI Manager, search for **Bravikron Nodes** or `bravikron-nodes`, install it and restart ComfyUI. See [ComfyUI Registry publishing and Manager integration](https://docs.comfy.org/registry/publishing).
+Version 1.3.0 is available from GitHub only. The ComfyUI Registry and ComfyUI Manager do not have it yet, so the Card Maker nodes cannot be installed from there.
 
 ## Compatibility
 
