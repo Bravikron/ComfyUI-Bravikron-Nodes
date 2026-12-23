@@ -98,7 +98,7 @@ For more cards, copy a picture node, connect it to the next free input of **Pict
 | `Bravikron_Card_Maker_Krea2_Turbo.json` | Krea 2 Turbo and, if you like, any Krea 2 LoRA. The examples use [Chibi Sticker Style](https://civitai.com/models/3090224) and [Cozy Storybook Style](https://civitai.com/models/3089350). |
 | `Bravikron_Cards_From_Your_Own_Pictures.json` | No model. |
 
-Both use only built-in ComfyUI nodes and this package. The Krea 2 workflow made nine cards in 3 min 27 s on an RTX 5060 Ti 16 GB with ComfyUI 0.48.2 on Windows 11, with a peak of 15.2 GB of video memory in use on the whole system. Less memory was not tested.
+Both use only built-in ComfyUI nodes and this package. The Krea 2 workflow made nine cards in 3 min 27 s on an RTX 5060 Ti 16 GB with ComfyUI 0.48.2 on Windows 11, with a peak of about 15 GB of video memory in use on the whole system. Less memory was not tested.
 
 ### Fonts
 
