@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+- Clearer license for the Card Maker workflows, card lists and frames (`frames.py` and the designs it draws). It replaces the terms published with 1.3.1: "Free to use. The cards you make are yours: print them, share them or sell them, including the frame drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses."
+- See [LICENSE-ASSETS.md](LICENSE-ASSETS.md) for the exact list. All Python code except `frames.py` stays under the MIT License.
+- The nodes, workflows and card lists work exactly as in 1.3.0.
+
 ## 1.3.1
 
 - New license for the Card Maker workflows, card lists and frames (`frames.py` and the designs it draws): "Free for personal use. Not for sale, and not to be put behind a paywall." See [LICENSE-ASSETS.md](LICENSE-ASSETS.md) for the exact list.

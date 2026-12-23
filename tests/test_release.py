@@ -51,11 +51,16 @@ class Release(unittest.TestCase):
             self.assertIn(f"**{style}**", covered)
 
     def test_licence_texts_say_the_same(self):
-        for name in ("LICENSE-ASSETS.md", "README.md"):
-            text = self.read(name)
-            self.assertIn("Free for personal use. Not for sale, and not to be put behind a paywall.", text, name)
-            self.assertIn("Cards you make with this are free to use, print and share for personal, "
-                          "non-commercial purposes. Please do not sell them.", text, name)
+        terms = ("Free to use. The cards you make are yours: print them, share them or sell them, including the frame "
+                 "drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put "
+                 "them behind a paywall. Models, LoRAs and fonts have their own licenses.")
+        for name in ("LICENSE-ASSETS.md", "README.md", "NOTICE"):
+            self.assertIn(terms, " ".join(self.read(name).split()), name)
+
+    def test_nothing_forbids_selling_finished_cards(self):
+        for name in ("LICENSE-ASSETS.md", "README.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "pyproject.toml", "frames.py"):
+            text = " ".join(self.read(name).split())
+            self.assertIsNone(re.search(r"personal use|non-commercial|not for sale|do not sell them", text, re.I), name)
 
     def test_only_frames_py_is_outside_mit(self):
         for path in ROOT.glob("*.py"):

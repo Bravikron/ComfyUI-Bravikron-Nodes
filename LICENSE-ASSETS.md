@@ -2,9 +2,7 @@
 
 Copyright © 2026 Bravikron Labs
 
-**Free for personal use. Not for sale, and not to be put behind a paywall.**
-
-Cards you make with this are free to use, print and share for personal, non-commercial purposes. Please do not sell them.
+Free to use. The cards you make are yours: print them, share them or sell them, including the frame drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses.
 
 ## What this covers
 
@@ -29,4 +27,4 @@ Card Maker frames, both the code that draws them and the designs, including the 
 - All Python code except `frames.py` is under the [MIT License](LICENSE).
 - The fonts in `fonts/` are under the SIL Open Font License 1.1. The license text is next to each font.
 
-These terms start with version 1.3.1. Copies received earlier keep the terms they came with.
+These terms start with version 1.3.2 and replace the ones published with version 1.3.1. Copies of version 1.3.0 keep the terms they came with.

@@ -10,9 +10,10 @@ SIL Open Font License 1.1, with its licence text next to it.
 
 The Card Maker workflows, card lists and frames (frames.py and the designs it draws) are
 not covered by the MIT License.
-Free for personal use. Not for sale, and not to be put behind a paywall.
-Cards you make with this are free to use, print and share for personal,
-non-commercial purposes. Please do not sell them.
+Free to use. The cards you make are yours: print them, share them or sell them,
+including the frame drawn on them. Please do not sell the workflows, card lists or
+frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts
+have their own licenses.
 See LICENSE-ASSETS.md for the exact list.
 
 Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms.

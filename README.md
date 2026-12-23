@@ -147,7 +147,7 @@ Connect any image to `images`. The node runs on the CPU and gives the same resul
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.3.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v1.3.2 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 
@@ -165,7 +165,11 @@ The original workflow was validated with ComfyUI 0.47.0, frontend 1.61.13, Pytho
 
 Copyright © 2026 Bravikron Labs. All Python code except `frames.py` is under the [MIT License](LICENSE). The bundled fonts are under the SIL Open Font License 1.1.
 
-The Card Maker workflows, card lists and frames (`frames.py` and the designs it draws) have their own license: **Free for personal use. Not for sale, and not to be put behind a paywall.** Cards you make with this are free to use, print and share for personal, non-commercial purposes. Please do not sell them. The exact list is in [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+The Card Maker workflows, card lists and frames (`frames.py` and the designs it draws) have their own license:
+
+> Free to use. The cards you make are yours: print them, share them or sell them, including the frame drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses.
+
+The exact list is in [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 
 Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms. See the [v1.0.0 release](https://github.com/Bravikron/ComfyUI-Bravikron-Nodes/releases/tag/v1.0.0) for its original GPL-3.0 distribution. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
