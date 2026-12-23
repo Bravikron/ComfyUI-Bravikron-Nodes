@@ -33,7 +33,7 @@ class Workflow(unittest.TestCase):
             for name, (options, *_) in code.INPUT_TYPES()["required"].items():
                 if isinstance(options, list):
                     self.assertIn(named[name], options)
-                elif options in ("STRING", "INT"):
+                elif options in ("STRING", "INT", "BOOLEAN"):
                     self.assertIn(name, named)
 
     def test_nine_heroes_and_turbo_settings(self):

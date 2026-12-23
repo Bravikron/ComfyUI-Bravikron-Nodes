@@ -262,7 +262,7 @@
    },
    "title": "About the LoRA",
    "widgets_values": [
-    "Any **Krea 2** LoRA works. Change its trigger word in the list node too.\n\nNo LoRA: select the LoRA node and press **Ctrl+B**.\n\nLoRAs trained on stickers love plain white backgrounds. If you get them, describe the scenery in every picture prompt or lower the strength to 0.8."
+    "Any **Krea 2** LoRA works. Change its trigger word in the list node too.\n\nNo LoRA: select the LoRA node and press **Ctrl+B**.\n\nLoRAs trained on stickers love plain white backgrounds. If you get them, describe the scenery in every picture prompt or lower the strength to 0.8. A plain white background is painted over by `backdrop: auto`."
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -559,7 +559,7 @@
    },
    "title": "Good to know",
    "widgets_values": [
-    "**Try the other frame:** change `frame` and press Run again. The pictures stay as they are and only the cards are drawn again.\n\n**New picture for the whole set:** change `seed` in the list node.\n\n**Ready pictures, no model:** connect your own images to `images`, one per card, in the order of the list.\n\n**Printing:** print the sheets at 100 percent, without *fit to page*.\n\nFiles are in `output/Bravikron_Cards/`, every run in a new folder."
+    "**Try the other frame:** change `frame` and press Run again. The pictures stay as they are and only the cards are drawn again.\n\n**New picture for the whole set:** change `seed` in the list node.\n\n**Ready pictures, no model:** connect your own images to `images`, one per card, in the order of the list.\n\n**Printing:** print the sheets at 100 percent, without *fit to page*, and cut at the marks. The report has the real bleed.\n\nFiles are in `output/Bravikron_Cards/`, every run in a new folder."
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -573,7 +573,7 @@
    ],
    "size": [
     520,
-    720
+    770
    ],
    "flags": {},
    "order": 14,
@@ -621,14 +621,18 @@
    "widgets_values": [
     "Storybook",
     "center",
+    "auto",
     "A4",
+    true,
     9,
     "Bravikron_Cards/set"
    ],
    "widgets_values_named": {
     "frame": "Storybook",
     "crop": "center",
+    "backdrop": "auto",
     "paper": "A4",
+    "bleed": true,
     "shine_card": 9,
     "filename_prefix": "Bravikron_Cards/set"
    }
@@ -638,11 +642,11 @@
    "type": "PreviewAny",
    "pos": [
     2080,
-    840
+    880
    ],
    "size": [
     520,
-    140
+    110
    ],
    "flags": {},
    "order": 15,

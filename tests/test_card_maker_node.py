@@ -13,7 +13,7 @@ from .helpers import OUTPUT, card, load
 def run(count, images=None, **changes):
     """Call the node the way ComfyUI does for INPUT_IS_LIST: every input is a list."""
     node = load().NODE_CLASS_MAPPINGS["BravikronCardMaker"]
-    options = {"frame": "Storybook", "crop": "center", "paper": "A4", "shine_card": 0,
+    options = {"frame": "Storybook", "crop": "center", "paper": "A4", "bleed": True, "backdrop": "auto", "shine_card": 0,
                "filename_prefix": "cards/test", **changes}
     images = [torch.rand(1, 64, 64, 3) for _ in range(count)] if images is None else images
     return node().make(images=images, cards=[[card(name=f"Hero {i}") for i in range(count)]],
@@ -55,7 +55,22 @@ class CardMakerNode(unittest.TestCase):
         path = next(Path(self.files(result)[0].parent).rglob("*.webp"))
         with Image.open(path) as image:
             self.assertGreater(image.n_frames, 20)
-            self.assertEqual(image.info["loop"], 0)
+            self.assertEqual((image.info["loop"], image.size), (0, (500, 700)))
+        self.assertLess(path.stat().st_size, 3_000_000)
+
+    def test_report_has_the_real_bleed(self):
+        report = run(1, paper="A4 + US Letter")["result"][3]
+        self.assertRegex(report, r"A4: bleed 1\.\d+ mm")
+        self.assertRegex(report, r"US Letter: bleed 0\.\d+ mm")
+        self.assertNotIn("bleed", run(1, bleed=False)["result"][3])
+
+    def test_backdrop_off_keeps_the_white(self):
+        white = torch.ones(1, 200, 200, 3)
+        white[:, 60:140, 60:140] = .1
+        auto, off = (run(1, [white], backdrop=b)["result"] for b in ("auto", "off"))
+        self.assertGreater(off[0][0, 200, 375, :3].min(), .97)
+        self.assertLess(auto[0][0, 200, 375, :3].min(), .95)
+        self.assertIn("card 1", auto[3])
 
     def test_shine_card_must_exist(self):
         with self.assertRaisesRegex(ValueError, "shine_card"):

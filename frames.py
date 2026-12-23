@@ -4,6 +4,7 @@
 """Original card frames drawn by code: shapes become height maps, height maps are lit as wood, cloth, steel or gem.
 
 Coordinates are card pixels (750 x 1050). Everything is painted at twice that size and reduced at the end.
+The painting continues 2 mm past the card on every side for printing, cut() makes the finished card from it.
 """
 from functools import lru_cache
 from math import cos, pi, sin
@@ -13,20 +14,25 @@ from PIL import Image, ImageDraw, ImageFilter
 
 SIZE = (750, 1050)
 STYLES = ("Storybook", "Arcane")
+BLEED = 24  # 2 mm at 300 DPI
 S = 2
-W, H = SIZE[0] * S, SIZE[1] * S
+W, H = (SIZE[0] + 2 * BLEED) * S, (SIZE[1] + 2 * BLEED) * S
 CORNER = 36
 
 # metal: colours of the reflected surroundings from the dark ground to the bright sky; gem: deep, body, light
 RARITIES = {
     "Common": {"metal": ("#1c120c", "#4a2f1d", "#7d5434", "#a87850", "#d9ae82", "#f6dcb8"),
-               "gem": ("#0c3322", "#3f9a63", "#c6f5cf"), "cloth": "#4d6b3c", "light": "#8fe0a4", "glow": 0., "pips": 1},
+               "gem": ("#0c3322", "#3f9a63", "#c6f5cf"), "cloth": "#4d6b3c", "light": "#8fe0a4", 
+               "backdrop": ("#f4f3d6", "#bcd3a0", "#6f9468"), "glow": 0., "pips": 1},
     "Rare": {"metal": ("#10151d", "#3c4757", "#75849a", "#a9b8ca", "#dfe9f3", "#ffffff"),
-             "gem": ("#06195c", "#2a78f0", "#c4ecff"), "cloth": "#2c5b8c", "light": "#4aa0ff", "glow": .55, "pips": 2},
+             "gem": ("#06195c", "#2a78f0", "#c4ecff"), "cloth": "#2c5b8c", "light": "#4aa0ff", 
+               "backdrop": ("#eef7fb", "#a3c8e6", "#4c7fb4"), "glow": .55, "pips": 2},
     "Epic": {"metal": ("#170a24", "#46305f", "#8566a0", "#b99fce", "#ecdcf7", "#ffffff"),
-             "gem": ("#2c0560", "#a03cf0", "#f3cdff"), "cloth": "#6b3a86", "light": "#b45cff", "glow": .8, "pips": 3},
+             "gem": ("#2c0560", "#a03cf0", "#f3cdff"), "cloth": "#6b3a86", "light": "#b45cff", 
+               "backdrop": ("#faeef8", "#cdb0e3", "#7d57a8"), "glow": .8, "pips": 3},
     "Legendary": {"metal": ("#2a1203", "#7a4309", "#c38518", "#edbb3f", "#ffe68e", "#fffbe0"),
-                  "gem": ("#5c0400", "#f2420c", "#ffd95a"), "cloth": "#9c2b27", "light": "#ffb02a", "glow": 1., "pips": 4},
+                  "gem": ("#5c0400", "#f2420c", "#ffd95a"), "cloth": "#9c2b27", "light": "#ffb02a", 
+               "backdrop": ("#fff6d8", "#f8cf7c", "#d2803a"), "glow": 1., "pips": 4},
 }
 LAYOUTS = {
     "Storybook": {"window": (60, 56, 690, 618), "name": (122, 623, 628, 685), "text": (98, 722, 652, 890),
@@ -38,6 +44,13 @@ LAYOUTS = {
                "name_colour": "#f4f1ff", "name_edge": "#0a0b14", "text_colour": "#e4e6f2",
                "number_colour": "#ffffff", "number_edge": "#07080f"},
 }
+RISE = {"Storybook": 22, "Arcane": 28}  # a banner for two lines grows up by this much
+TALL = {"Storybook": {"window": (60, 56, 690, 596), "name": (118, 598, 632, 688)},
+        "Arcane": {"window": (54, 60, 696, 614), "name": (108, 617, 642, 707)}}
+
+
+def layout(style, tall=False):
+    return LAYOUTS[style] | (TALL[style] if tall else {})
 
 
 def rgb(colour):
@@ -60,7 +73,7 @@ def blur(field, radius):
 def shape(draw):
     """0..1 mask. draw(pen, k) paints white with coordinates already multiplied through k()."""
     image = Image.new("L", (W, H))
-    draw(ImageDraw.Draw(image), lambda *points: [tuple(v * S for v in p) for p in points])
+    draw(ImageDraw.Draw(image), lambda *points: [tuple((v + BLEED) * S for v in p) for p in points])
     return np.asarray(image, np.float32) / 255
 
 
@@ -176,13 +189,11 @@ class Canvas:
         self.colour[where] = 1 - (1 - self.colour[where].clip(0, 1)) * (1 - colour * light[..., None])
         self.alpha[where] = 1 - (1 - self.alpha[where]) * (1 - light * .8)
 
-    def metal(self, mask, bevel, tones, rng, soft=1.2, rough=.025, dark=1., power=2., drop=True, extra=None):
+    def metal(self, mask, bevel, tones, rng, soft=1.2, rough=.025, dark=1., power=2., drop=True):
         if drop:
             self.shadow(mask, 2, 4, 3.5, .65)
         where = box_of(mask, 2)
         field = height(mask[where], bevel, power)
-        if extra is not None:
-            field = field + extra[where]
         self.put(metal(tones, normals(field, soft), rng, rough, dark), mask[where], where)
 
     def engrave(self, mask, depth=.5):
@@ -201,10 +212,8 @@ class Canvas:
         line[where] = (depth > at) & (depth < at + width)
         self.engrave(line, .55)
 
-    def image(self, silhouette):
-        alpha = np.minimum(self.alpha, silhouette)
-        colour = self.colour / np.maximum(self.alpha, 1e-4)[..., None]
-        data = np.dstack((colour * alpha[..., None], alpha)).clip(0, 1)
+    def image(self):
+        data = np.dstack((self.colour.clip(0, self.alpha[..., None]), self.alpha)).clip(0, 1)
         half = data.reshape(H // S, S, W // S, S, 4).mean((1, 3))
         half[..., :3] /= np.maximum(half[..., 3:], 1e-4)
         return Image.fromarray((half.clip(0, 1) * 255 + .5).astype(np.uint8), "RGBA")
@@ -212,13 +221,14 @@ class Canvas:
 
 def gem(canvas, x, y, rx, ry, tones, sides=8, turn=0.):
     """Cut stone: a flat table, a crown of facets and light collected at the lower right."""
-    where = (slice(int((y - ry - 2) * S), int((y + ry + 2) * S)), slice(int((x - rx - 2) * S), int((x + rx + 2) * S)))
+    top, left = y + BLEED, x + BLEED
+    where = (slice(int((top - ry - 2) * S), int((top + ry + 2) * S)),
+             slice(int((left - rx - 2) * S), int((left + rx + 2) * S)))
     yy, xx = np.mgrid[where].astype(np.float32)
-    u, v = (xx / S - x) / rx, (yy / S - y) / ry
+    u, v = (xx / S - left) / rx, (yy / S - top) / ry
     angle = np.arctan2(v, u) + turn
     slice_ = 2 * pi / sides
     corner = np.abs((angle % slice_) - slice_ / 2)
-    r = np.hypot(u, v) * np.cos(slice_ / 2 - corner) / np.cos(slice_ / 2)
     r = np.hypot(u, v) / (np.cos(slice_ / 2) / np.cos(corner))  # distance to the polygon edge, 1 = edge
     sector = np.floor(angle / slice_)
     split = np.where((angle % slice_) > slice_ / 2, 1, 0)
@@ -241,9 +251,9 @@ def gem(canvas, x, y, rx, ry, tones, sides=8, turn=0.):
 def leaf(canvas, x, y, length, angle, colour, width=.42, seed=0):
     """Painted leaf with a vein, a light and a dark half and a soft shadow."""
     reach = int((length + 8) * S)
-    cx, cy = int(x * S), int(y * S)
+    cx, cy = int((x + BLEED) * S), int((y + BLEED) * S)
     where = (slice(max(cy - reach, 0), min(cy + reach, H)), slice(max(cx - reach, 0), min(cx + reach, W)))
-    yy, xx = np.mgrid[where].astype(np.float32) / S
+    yy, xx = np.mgrid[where].astype(np.float32) / S - BLEED
     c, s = cos(angle), sin(angle)
 
     def body(dx, dy):
@@ -266,8 +276,9 @@ def leaf(canvas, x, y, length, angle, colour, width=.42, seed=0):
 def ball(canvas, x, y, radius, colour, drop=True):
     """Berry, bead or rivet."""
     m = int((radius + 6) * S)
-    where = (slice(max(int(y * S) - m, 0), int(y * S) + m), slice(max(int(x * S) - m, 0), int(x * S) + m))
-    yy, xx = np.mgrid[where].astype(np.float32) / S
+    cx, cy = int((x + BLEED) * S), int((y + BLEED) * S)
+    where = (slice(max(cy - m, 0), cy + m), slice(max(cx - m, 0), cx + m))
+    yy, xx = np.mgrid[where].astype(np.float32) / S - BLEED
     u, v = (xx - x) / radius, (yy - y) / radius
     if drop:
         far = np.hypot(u - .25, v - .4)
@@ -307,15 +318,23 @@ def shield(x, y, size):
 
 
 @lru_cache(1)
-def silhouette():
-    return rounded(0, 0, SIZE[0] - .5, SIZE[1] - .5, CORNER)
-
-
-@lru_cache(1)
 def outline():
-    """Alpha of every card."""
-    small = silhouette().reshape(H // S, S, W // S, S).mean((1, 3))
-    return Image.fromarray((small * 255 + .5).astype(np.uint8))
+    """Alpha of the finished card, and the light on its rounded edge."""
+    large = Image.new("L", (SIZE[0] * S, SIZE[1] * S))
+    ImageDraw.Draw(large).rounded_rectangle((0, 0, SIZE[0] * S - 1, SIZE[1] * S - 1), CORNER * S, fill=255)
+    mask = np.asarray(large, np.float32) / 255
+    light = (.42 + .88 * (normals(height(mask, 11)) @ LIGHT).clip(0, 1)) / (.42 + .88 * LIGHT[2])
+    small = [x.reshape(SIZE[1], S, SIZE[0], S).mean((1, 3)) for x in (mask, light)]
+    return Image.fromarray((small[0] * 255 + .5).astype(np.uint8)), small[1][..., None].astype(np.float32)
+
+
+def cut(full):
+    """Finished 750 x 1050 RGBA card with rounded corners from a picture with bleed."""
+    alpha, light = outline()
+    inner = np.asarray(full.convert("RGB").crop((BLEED, BLEED, BLEED + SIZE[0], BLEED + SIZE[1])), np.float32)
+    card = Image.fromarray((inner * light).clip(0, 255).round().astype(np.uint8)).convert("RGBA")
+    card.putalpha(alpha)
+    return card
 
 
 def wood(rng, colours, normal, ring=1.):
@@ -334,9 +353,9 @@ def wood(rng, colours, normal, ring=1.):
     return matte(colour, normal, .1, 14)
 
 
-def _arch(inset):
+def _arch(inset, rise=0):
     """Storybook window: straight sides that flow into a low arch."""
-    left, top, right, bottom = 62 + inset, 58 + inset, 688 - inset, 616 - inset
+    left, top, right, bottom = 62 + inset, 58 + inset, 688 - inset, 616 - rise - inset
     middle, spring = (left + right) / 2, 212
     t = np.linspace(0, pi, 120)
     return polygon((left, bottom), *[(middle - (right - left) / 2 * np.sign(cos(a)) * abs(cos(a)) ** .8,
@@ -344,9 +363,8 @@ def _arch(inset):
 
 
 def _storybook_board(canvas, rng):
-    board = silhouette()
     grain = noise(rng, (H, W), (260, 5)) * .22 + noise(rng, (H, W), (120, 14)) * .3
-    canvas.put(wood(rng, ("#57290f", "#94541f", "#cf8c42"), normals(height(board, 11) + grain)), board)
+    canvas.put(wood(rng, ("#57290f", "#94541f", "#cf8c42"), normals(grain)), np.ones((H, W), np.float32))
     groove = rounded(17, 17, 733, 1033, 24) - rounded(20, 20, 730, 1030, 21)
     canvas.engrave(groove, .6)
 
@@ -393,7 +411,7 @@ def _parchment(canvas, rng, left, top, right, bottom):
     canvas.put(matte(colour, normals(height(m, 3) + fibre * .5)), m, where)
 
 
-def _banner(canvas, rng, colour, tones):
+def _banner(canvas, rng, colour, tones, rise):
     """Cloth name ribbon with folded ends."""
     cloth = rgb(colour)
 
@@ -407,14 +425,17 @@ def _banner(canvas, rng, colour, tones):
         shade = dark * (1 + .13 * waves + weave * .5)
         canvas.put(matte(cloth * shade[..., None], normals(height(m, 5) + weave + waves * 2), .1, 10), m, where)
 
-    tail = polygon((22, 640), (112, 628), (112, 704), (22, 716), (46, 678))
+    up = rise / 2
+    tail = polygon((22, 640 - up), (112, 628 - up), (112, 704), (22, 716), (46, 678 - up / 2))
     piece(mirror(tail), .72, .4)
-    fold = polygon((80, 700), (112, 700), (112, 718))
+    fold = polygon((80, 702), (112, 702), (112, 720))
     piece(mirror(fold), .35, 0)
     t = np.linspace(0, 1, 60)
-    front = [(80 + 590 * a, 612 - 9 * sin(pi * a)) for a in t], [(670 - 590 * a, 702 - 9 * sin(pi * a)) for a in t]
+    low = 4 if rise else 0
+    front = ([(80 + 590 * a, 612 - rise - 9 * sin(pi * a)) for a in t],
+             [(670 - 590 * a, 702 + low - 9 * sin(pi * a)) for a in t])
     piece(polygon(*front[0], *front[1]), 1., 1.)
-    for offset in (6, 85):
+    for offset in (6 - rise, 85 + low):
         line = stroke([(83 + 584 * a, 611 + offset - 9 * sin(pi * a)) for a in t], 2.6)
         canvas.metal(line, 1.3, tones, rng, .8, drop=False)
 
@@ -431,7 +452,7 @@ def _stats(canvas, rng, tones, wells, icons, enamel):
         canvas.metal(icon, 3.2, tones, rng, .9, rough=.02)
 
 
-def _storybook(rarity):
+def _storybook(rarity, rise):
     look = RARITIES[rarity]
     tones, stones = look["metal"], look["gem"]
     light = rgb(look["light"])
@@ -443,13 +464,13 @@ def _storybook(rarity):
         y = np.linspace(985, 235, 160)
         _vine(canvas, np.stack([x + flip * 8 * np.sin(y / 34) - flip * 6, y], 1), rng, 31, 25)
 
-    moulding, opening = _arch(-24), _arch(0)
-    ring = moulding - _arch(-7)
+    moulding, opening = _arch(-24, rise), _arch(0, rise)
+    ring = moulding - _arch(-7, rise)
     canvas.shadow(moulding, 0, 4, 7, .7)
     where = box_of(ring, 2)
     carve = height(ring[where], 9)
     canvas.put(wood(rng, ("#6b3716", "#b06c2f", "#e4ab60"), normals(carve * 1.25), .5), ring[where], where)
-    rim = _arch(-8) - opening
+    rim = _arch(-8, rise) - opening
     canvas.metal(rim, 4, tones, rng, 1.)
     where = box_of(opening)
     hole = opening[where]
@@ -484,7 +505,7 @@ def _storybook(rarity):
         canvas.glow(ellipse(375, 48, 21), light, 14, look["glow"])
         gem(canvas, 375, 48, 20, 20, stones, 6)
     _parchment(canvas, rng, 82, 690, 668, 902)
-    _banner(canvas, rng, look["cloth"], tones)
+    _banner(canvas, rng, look["cloth"], tones, rise)
 
     for side in (1, -1):
         base = 375 + side * (84 - 375)
@@ -509,25 +530,35 @@ def _storybook(rarity):
     canvas.metal(ellipse(375, 958, 46) - ellipse(375, 958, 37), 4.5, tones, rng, 1., drop=False)
     canvas.glow(ellipse(375, 958, 42), light, 20, look["glow"])
     gem(canvas, 375, 958, 38, 38, stones, 8, .39)
-    return canvas.image(silhouette())
+    return canvas.image()
 
 
-def _glyph(x, y, size, seed):
-    """Invented sign: a few strokes on a small grid, the same on both halves."""
-    rng = np.random.default_rng(seed)
-    spots = [(0, -1), (0, 0), (0, 1), (.7, -.6), (.7, .6)]
-    mask = stroke([(x, y - size), (x, y + size)], 2.4)
-    for _ in range(2):
-        a, b = (spots[i] for i in rng.choice(5, 2, replace=False))
-        for flip in (1, -1):
-            line = [(x + flip * p * size, y + q * size) for p, q in (a, b)]
-            if line[0] != line[1]:
-                mask = np.maximum(mask, stroke(line, 2.4))
-    return mask
+def _sign(kind, x, y, size):
+    """Small neutral ornament: star, wave, moon, crystal or dots."""
+    if kind == "star":
+        t = np.linspace(0, 2 * pi, 16, endpoint=False)  # eight rays, so it never reads as a cross
+        reach = size * np.tile((1., .42, .86, .42), 4)
+        return polygon(*zip(x + reach * np.cos(t), y + reach * np.sin(t)))
+    if kind == "wave":
+        t = np.linspace(-1, 1, 30)
+        return np.maximum.reduce([stroke(np.stack([x + t * size * .95, y + d + size * .2 * np.sin(t * 2 * pi)], 1), 2.6)
+                                  for d in (-size * .5, 0, size * .5)])
+    if kind == "moon":
+        return (ellipse(x, y, size * .8) - ellipse(x + size * .36, y - size * .22, size * .68)).clip(0, 1)
+    if kind == "crystal":
+        a, b = size * .55, size
+        lines = [[(x, y - b), (x + a, y - b * .4), (x + a, y + b * .4), (x, y + b), (x - a, y + b * .4),
+                  (x - a, y - b * .4), (x, y - b)], [(x - a, y - b * .4), (x, y - b * .15), (x + a, y - b * .4)],
+                 [(x, y - b * .15), (x, y + b)]]
+        return np.maximum.reduce([stroke(p, 2) for p in lines])
+    return np.maximum.reduce([ellipse(x, y + d * size, r * size) for d, r in ((-.68, .17), (0, .27), (.68, .17))])
 
 
-def _octagon(inset):
-    left, top, right, bottom, cut = 56 + inset, 62 + inset, 694 - inset, 640 - inset, 58 - inset * .42
+SIGNS = ("star", "dots", "wave", "crystal", "dots", "moon", "wave")
+
+
+def _octagon(inset, rise=0):
+    left, top, right, bottom, cut = 56 + inset, 62 + inset, 694 - inset, 640 - rise - inset, 58 - inset * .42
     return polygon((left + cut, top), (right - cut, top), (right, top + cut), (right, bottom - cut),
                    (right - cut, bottom), (left + cut, bottom), (left, bottom - cut), (left, top + cut))
 
@@ -537,23 +568,23 @@ STEEL = ("#05060a", "#141722", "#272c3c", "#3d4459", "#69738f", "#b4bfd8")
 
 def _arcane_board(canvas, rng):
     """Dark folded steel with flowing layers."""
-    board = silhouette()
     field = noise(rng, (H, W), (150, 330)) * 1.3 + noise(rng, (H, W), 95) * .55 + noise(rng, (H, W), 34) * .12
     layers = np.sin(field * 22)
     fine = noise(rng, (H, W), 3) * .06
-    canvas.metal(board, 10, STEEL, rng, 1.1, .03, .78, drop=False, extra=layers * .3 + fine)
+    canvas.put(metal(STEEL, normals(layers * .3 + fine, 1.1), rng, .03, .78), np.ones((H, W), np.float32))
     canvas.colour *= (1 + .2 * layers.clip(-.6, .6))[..., None]
 
 
-def _runes(canvas, marks, colour, glow):
+def _inlay(canvas, marks, colour, glow):
+    """Signs filled with light. Without glow they stay visible as pale enamel."""
     canvas.engrave(marks, .8)
-    canvas.glow(marks, colour, 7, glow)
+    canvas.glow(marks, colour, 7, .25 + .75 * glow)
     canvas.glow(marks, colour, 2.5, glow)
     where = box_of(marks, 1)
-    canvas.put(colour * .6 + .4 * glow, marks[where] * (.45 + .55 * glow ** .5), where)
+    canvas.put(colour * .72 + .22 + .06 * glow, marks[where] * .95, where)
 
 
-def _arcane(rarity):
+def _arcane(rarity, rise):
     look = RARITIES[rarity]
     tones, stones, power = look["metal"], look["gem"], look["glow"]
     light = rgb(look["light"])
@@ -563,13 +594,14 @@ def _arcane(rarity):
     edge = rounded(13, 13, 737, 1037, 25) - rounded(18, 18, 732, 1032, 20)
     canvas.metal(edge, 2.5, tones, rng, .8)
     marks = np.zeros((H, W), np.float32)
-    for i, y in enumerate(range(222, 600, 40)):
-        marks = np.maximum(marks, np.maximum(_glyph(31, y, 13, i), _glyph(719, y, 13, i)))
-    _runes(canvas, marks, light, power)
+    for i, y in enumerate(range(222, 588 - int(rise), 44)):
+        sign = _sign(SIGNS[i % 7], 30, y, 12)
+        marks = np.maximum(marks, mirror(sign))
+    _inlay(canvas, marks, light, power)
 
-    opening = _octagon(0)
-    canvas.metal(_octagon(-14), 7, STEEL, rng, 1.2, .06, 1.25)
-    rim = _octagon(-7) - opening
+    opening = _octagon(0, rise)
+    canvas.metal(_octagon(-14, rise), 7, STEEL, rng, 1.2, .06, 1.25)
+    rim = _octagon(-7, rise) - opening
     canvas.metal(rim, 3.5, tones, rng, .9)
     where = box_of(opening)
     hole = opening[where]
@@ -597,19 +629,20 @@ def _arcane(rarity):
     colour = rgb("#1a1e30") * (.55 + .55 * depth / 18 + .09 * noise(rng, m.shape, 50))[..., None]
     canvas.put(matte(colour, normals(noise(rng, m.shape, 6) * .3 - depth * .3), .05), m, where)
     circles = np.maximum.reduce([ellipse(375, 808, r) - ellipse(375, 808, r - 1.6) for r in (74, 82, 150, 156, 232)]
-                                + [_glyph(375 + 116 * cos(a), 808 + 116 * sin(a), 12, i)
+                                + [_sign(SIGNS[i % 6], 375 + 116 * cos(a), 808 + 116 * sin(a), 12)
                                    for i, a in enumerate(np.linspace(0, 2 * pi, 13)[:-1])])
     canvas.put(light * .5 + .15, circles * slate * .16)
 
     foot = polygon((28, 1022), (28, 940), (44, 960), (52, 984), (80, 1000), (140, 1006), (176, 1022))
     canvas.metal(mirror(foot), 8, tones, rng, 1.1, power=1.3)
     canvas.trim(mirror(foot), 10)
-    blade = polygon((22, 676), (74, 632), (676, 632), (728, 676), (676, 720), (74, 720))
+    top, tip = 632 - rise, 676 - rise / 2
+    blade = polygon((22, tip), (74, top), (676, top), (728, tip), (676, 720), (74, 720))
     canvas.metal(blade, 8, tones, rng, 1.1, power=1.4)
-    plate = polygon((44, 676), (82, 642), (668, 642), (706, 676), (668, 710), (82, 710))
+    plate = polygon((44, tip), (82, top + 10), (668, top + 10), (706, tip), (668, 710), (82, 710))
     canvas.metal(plate, 4, STEEL, rng, 1.2, .12, .8, drop=False)
     for x in (72, 678):
-        gem(canvas, x, 676, 11, 14, stones, 4)
+        gem(canvas, x, tip, 11, 14, stones, 4)
 
     wing = np.maximum.reduce([polygon((375 - 24, 40 + k * 9), (375 - 170 + k * 34, 22 + k * 17),
                                       (375 - 118 + k * 30, 34 + k * 17), (375 - 24, 62 + k * 10))
@@ -631,13 +664,13 @@ def _arcane(rarity):
            (sword(203, 959, 33), shield(549, 959, 25)), "#191c2e")
     for i in range(look["pips"]):
         gem(canvas, 375 + (i - (look["pips"] - 1) / 2) * 15, 960, 6.5, 11, stones, 4)
-    return canvas.image(silhouette())
+    return canvas.image()
 
 
-@lru_cache(8)
-def frame(style, rarity):
-    """Frame with an open window, 750 x 1050 RGBA."""
-    return {"Storybook": _storybook, "Arcane": _arcane}[style](rarity)
+@lru_cache(16)
+def frame(style, rarity, tall=False):
+    """Frame with an open window and bleed, RGBA. tall has a banner for a name in two lines."""
+    return {"Storybook": _storybook, "Arcane": _arcane}[style](rarity, RISE[style] if tall else 0)
 
 
 @lru_cache(2)
@@ -686,15 +719,18 @@ def back(style):
         _arcane_board(canvas, rng)
         canvas.metal(rounded(40, 40, 710, 1010, 26) - rounded(46, 46, 704, 1004, 20), 3, tones, rng, .9)
         marks = np.zeros((H, W), np.float32)
-        for i in range(16):
-            a = i * pi / 8
-            marks = np.maximum(marks, _glyph(375 + 226 * sin(a), 525 - 226 * cos(a), 15, i))
-        marks = np.maximum.reduce([marks, ring(196, 193.5), ring(256, 253.5)]
-                                  + [star(2, 193, 193, a) - star(2, 189, 189, a) for a in (0, pi / 4)])
+        for i in range(18):
+            a = i * pi / 9
+            marks = np.maximum(marks, _sign(SIGNS[i % 6], 375 + 226 * sin(a), 525 - 226 * cos(a), 16))
+        marks = np.maximum.reduce([marks, ring(196, 193.5), ring(256, 253.5), ring(121, 119),
+                                   ring(161, 159)]
+                                  + [ellipse(375 + r * cos(a), 525 + r * sin(a), d)  # small planets on two orbits
+                                     for r, a, d in ((160, .8, 9), (160, 2.5, 6), (160, 3.95, 9), (160, 5.6, 6),
+                                                     (120, .35, 5), (120, 2., 7), (120, 3.5, 5), (120, 5.1, 7))])
         for y in (150, 178, 206):  # rays above and below the circle
             ray = stroke([(375 - 150 + (206 - y) * 1.5, y), (375 + 150 - (206 - y) * 1.5, y)], 2.4)
             marks = np.maximum.reduce([marks, ray, ray[::-1]])
-        _runes(canvas, marks, light, 1.)
+        _inlay(canvas, marks, light, 1.)
         claw = polygon((52, 52), (240, 52), (190, 70), (150, 72), (118, 118), (72, 150), (70, 190), (52, 240))
         claw = mirror(claw)
         claw = np.maximum(claw, claw[::-1])
@@ -712,4 +748,4 @@ def back(style):
     canvas.metal(ellipse(375, 525, 62), 8, tones, rng, 1.)
     canvas.glow(ellipse(375, 525, 48), light, 18, .9)
     gem(canvas, 375, 525, 48, 48, stones, 8, .39)
-    return canvas.image(silhouette())
+    return cut(canvas.image())

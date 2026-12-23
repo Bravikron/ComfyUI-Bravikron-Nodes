@@ -1,0 +1,14 @@
+# Cozy storybook animals
+# LoRA: styles\cozy\Cozybook_krea2_ms_c1-st2000.safetensors (st1000 in the same folder is the softer version)
+# trigger: cozybook style
+# style_prompt: storybook illustration, full scene from edge to edge, warm soft light, no text
+# Name | Rarity | Attack | Defense | Card text | Picture prompt
+Hazel Buttonpaw | Common | 2 | 5 | Mends every torn coat before the first snow. | a hedgehog tailor sewing a small red coat at a wooden table, spools of thread, mushroom house interior, round window with autumn leaves outside
+Oliver Inkwhisker | Common | 3 | 4 | Delivers each letter, even the ones without an address. | a mouse postman with a leather bag walking through a tiny village street, stone cottages, letter boxes, morning fog and golden sun
+Mama Clover | Common | 1 | 7 | There is always one more bowl of soup. | a rabbit in an apron stirring a big copper pot in a farmhouse kitchen, hanging herbs, bread on the table, fire in the stove
+Barnaby Rainboots | Rare | 5 | 6 | Rain never stops him. It only makes the puddles better. | a duck in a yellow raincoat jumping into a puddle in front of a bakery, rainy cobblestone street, warm shop windows, reflections
+Captain Marlow | Rare | 6 | 6 | Knows every star by name and every harbor by smell. | an otter captain steering a small wooden sailing boat, calm sea at sunset, lighthouse on a cliff, seagulls, pink clouds
+Willa Lanternlight | Rare | 4 | 8 | Lost travelers follow her light home. | a badger with a glowing lantern on a forest path at dusk, fireflies, old mossy trees, small wooden bridge over a stream
+Theodore Honeywell | Epic | 7 | 9 | Shares his honey with everyone, and his naps with no one. | a brown bear beekeeper sitting beside colorful beehives in a flower meadow, straw hat, jars of honey, hills and a windmill behind
+Juniper Starling-Fox | Epic | 8 | 7 | Paints the northern lights when nobody is looking. | a fox painter with a brush and an easel on a snowy hill at night, green northern lights, sleeping village with lit windows below
+Grandmother Elderwing | Legendary | 10 | 12 | She remembers the first story ever told and saves the ending for the bravest listener. | an old owl with round glasses reading a huge book to small forest animals, inside a hollow tree library, candles, shelves full of books

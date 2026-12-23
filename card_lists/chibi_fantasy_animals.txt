@@ -1,0 +1,14 @@
+# Chibi fantasy animals
+# LoRA: styles\chibi\Chibisticker_krea2_st2000.safetensors
+# trigger: CHIBISTICKER STYLE
+# style_prompt: one cute fantasy animal hero, full body, centered, detailed scenery background, soft light, no text
+# Name | Rarity | Attack | Defense | Card text | Picture prompt
+Bramble Quillhart | Common | 3 | 6 | Guards the old oak and never forgets a friend. | a hedgehog knight with an acorn shield, autumn oak forest
+Pip Barleywhisker | Common | 4 | 3 | Small enough to slip through any keyhole. | a mouse scout with a tiny lantern and a leaf cloak, wheat field at dusk
+Old Mossback | Common | 1 | 9 | He has been standing guard since before the castle was built. | a turtle guardian with a mossy stone shell, misty pond with lilies
+Rusty Emberbrush | Rare | 7 | 4 | Burns brightest when the night is coldest. | a fox fire mage holding a small flame, snowy pine forest at night
+Professor Frostpaw | Rare | 5 | 9 | Reads one tale each night. Heal every friend who stays awake to the end. | a polar bear wizard with an open glowing book, cozy ice library
+Swift Skyfeather | Rare | 6 | 5 | Sees tomorrow's weather today. | an owl ranger with a wooden bow, moonlit treetops
+Luna Silverhop | Epic | 8 | 6 | When the moon is full, she may jump over any wall. | a white rabbit moon priestess with a silver staff, starry temple garden
+Grimble Stormclaw | Epic | 9 | 7 | Thunder is only his way of saying hello. | a badger warrior with a lightning hammer, stormy mountain pass
+Queen Marigold | Legendary | 12 | 10 | When she roars, the whole forest blooms and every tired hero stands up again. | a lioness queen with a crown of flowers and golden armor, sunlit throne in a blooming forest

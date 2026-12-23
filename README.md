@@ -25,11 +25,13 @@ Rarity is Common, Rare, Epic or Legendary. Attack and Defense are whole numbers 
 | --- | --- | --- |
 | `frame` | Storybook, Arcane | Both are original designs drawn by code. |
 | `crop` | center, top, bottom | Part of a tall picture to keep. Pictures are never stretched. |
+| `backdrop` | auto, off | auto paints a soft background in the rarity colour when a picture has a plain white one. Only white connected to the picture edges changes. Characters without a clear outline are left alone. |
 | `paper` | A4, US Letter, A4 + US Letter | 3 x 3 sheets, 300 DPI, cards of 63.5 x 88.9 mm. Print at 100 percent. |
-| `shine_card` | 0 to 999 | Number of the card that gets a looping holographic WebP. 0 = none. |
+| `bleed` | on, off | On: square corners, art past the card edge, gaps and cut marks at the real edge. The bleed is 2 mm, or less when nine cards do not fit; the report has the real value. Off: finished cards side by side. |
+| `shine_card` | 0 to 999 | Number of the card that gets a looping holographic WebP, 500 x 700 px. 0 = none. |
 | `filename_prefix` | text | Folder name inside the output folder. |
 
-Cards are 750 x 1050 px PNG files with transparent rounded corners. Names and texts in Latin and Cyrillic shrink and wrap to fit. The workflow for Krea 2 Turbo is in `workflows/`. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
+Cards are 750 x 1050 px PNG files with transparent rounded corners. Names and texts in Latin and Cyrillic shrink and wrap to fit. A long name gets two lines and a taller banner; one that is still too long stops the run with its line number. The workflow for Krea 2 Turbo is in `workflows/`, ready card lists are in `card_lists/`. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
 
 ## Pixel Grid Cleaner
 

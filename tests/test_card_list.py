@@ -3,7 +3,7 @@
 
 import unittest
 
-from .helpers import load, part
+from .helpers import ROOT, load, part
 
 cards = part("cards")
 GOOD = "Bramble | Rare | 4 | 6 | Guards the old oak. | a hedgehog knight"
@@ -58,6 +58,16 @@ class CardList(unittest.TestCase):
 
     def test_empty_card_text_is_allowed(self):
         self.assertEqual(cards.parse(GOOD.replace("Guards the old oak.", ""))[0]["text"], "")
+
+    def test_long_name_and_text_name_their_line(self):
+        self.fails(GOOD + "\n" + GOOD.replace("Bramble", "Bartholomew the Everlasting " * 4), "Line 2", "name", "too long")
+        self.fails(GOOD + "\n\n" + GOOD.replace("Guards", "word " * 4000), "Line 3", "too long")
+
+    def test_bundled_lists_are_ready_to_paste(self):
+        lists = sorted((ROOT / "card_lists").glob("*.txt"))
+        self.assertEqual([p.name for p in lists], ["chibi_fantasy_animals.txt", "cozy_storybook_animals.txt"])
+        for path in lists:
+            self.assertEqual(len(cards.parse(path.read_text(encoding="utf-8"))), 9)
 
     def test_reports_every_bad_line_at_once(self):
         self.fails(f"broken\n{GOOD}\n{GOOD.replace('Rare', 'Shiny')}", "Line 1", "Line 3", "Shiny")
