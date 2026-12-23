@@ -42,6 +42,39 @@ class Release(unittest.TestCase):
             licence = font.with_name(font.stem.split("-")[0] + "-OFL.txt").read_text(encoding="utf-8")
             self.assertIn("SIL OPEN FONT LICENSE Version 1.1", licence, font.name)
 
+    def test_asset_licence_lists_exactly_the_shipped_assets(self):
+        text = self.read("LICENSE-ASSETS.md")
+        assets = {p.relative_to(ROOT).as_posix() for d in ("workflows", "card_lists") for p in (ROOT / d).iterdir()}
+        covered = text.split("## What this covers")[1].split("## What this does not cover")[0]
+        self.assertEqual(set(re.findall(r"^- `([^`]+)`", covered, re.M)), assets | {"frames.py"})
+        for style in part("frames").STYLES:
+            self.assertIn(f"**{style}**", covered)
+
+    def test_licence_texts_say_the_same(self):
+        for name in ("LICENSE-ASSETS.md", "README.md"):
+            text = self.read(name)
+            self.assertIn("Free for personal use. Not for sale, and not to be put behind a paywall.", text, name)
+            self.assertIn("Cards you make with this are free to use, print and share for personal, "
+                          "non-commercial purposes. Please do not sell them.", text, name)
+
+    def test_only_frames_py_is_outside_mit(self):
+        for path in ROOT.glob("*.py"):
+            head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:6])
+            if path.name == "frames.py":
+                self.assertNotIn("License-Identifier: MIT", head)
+                self.assertIn("LICENSE-ASSETS.md", head)
+            else:
+                self.assertIn("License-Identifier: MIT", head, path.name)
+
+    def test_no_text_calls_the_assets_mit(self):
+        for name in ("README.md", "NOTICE", "LICENSE-ASSETS.md", "THIRD_PARTY_NOTICES.md", "pyproject.toml"):
+            for sentence in re.split(r"(?<=[.!?])\s+|\n\s*\n", self.read(name)):
+                if re.search(r"\bMIT\b", sentence) and "not covered by the MIT" not in sentence:
+                    self.assertIsNone(re.search(r"workflow|card list|frame designs", sentence, re.I), f"{name}: {sentence}")
+                    if re.search(r"python (code|source)|node source", sentence, re.I):
+                        self.assertIn("except", sentence, f"{name}: {sentence}")
+                        self.assertIn("frames.py", sentence, f"{name}: {sentence}")
+
 
 if __name__ == "__main__":
     unittest.main()

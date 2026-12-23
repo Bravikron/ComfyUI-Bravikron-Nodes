@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Bravikron Labs
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-Bravikron-Assets
+# Free for personal use. Not for sale, and not to be put behind a paywall.
+# This file is not under the MIT License. See LICENSE-ASSETS.md.
 
 """Original card frames drawn by code: shapes become height maps, height maps are lit as wood, cloth, steel or gem.
 

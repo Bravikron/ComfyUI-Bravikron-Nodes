@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- New license for the Card Maker workflows, card lists and frames (`frames.py` and the designs it draws): "Free for personal use. Not for sale, and not to be put behind a paywall." See [LICENSE-ASSETS.md](LICENSE-ASSETS.md) for the exact list.
+- Cards you make with this are free to use, print and share for personal, non-commercial purposes. Please do not sell them.
+- All Python code except `frames.py` stays under the MIT License, and the fonts stay under the SIL Open Font License 1.1.
+- The nodes, workflows and card lists work exactly as in 1.3.0.
+
 ## 1.3.0
 
 - New nodes **Bravikron Card List** (`BravikronCardList`) and **Bravikron Card Maker** (`BravikronCardMaker`): a text list becomes a set of collectible cards with a card back, print sheets for A4 and US Letter with bleed and cut marks, and a looping shine animation.

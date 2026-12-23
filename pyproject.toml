@@ -1,8 +1,8 @@
 [project]
 name = "bravikron-nodes"
 description = "Bravikron Labs custom nodes: printable collectible cards from a text list (Card Maker), CPU film looks (Film Finish), true pixel art sprites (Pixel Grid Cleaner), item prompts and transparent RPG icon PNG exports."
-version = "1.3.0"
-license = { file = "LICENSE" }
+version = "1.3.1"
+license = { text = "MIT for all Python code except frames.py. Personal use only for frames.py and the other files listed in LICENSE-ASSETS.md. SIL OFL 1.1 for the fonts." }
 dependencies = ["numpy", "Pillow", "scipy", "opencv-python-headless"]
 
 [project.urls]

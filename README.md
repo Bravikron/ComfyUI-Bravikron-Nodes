@@ -147,7 +147,7 @@ Connect any image to `images`. The node runs on the CPU and gives the same resul
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.3.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v1.3.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 
@@ -155,7 +155,7 @@ Use the Python interpreter that runs ComfyUI. NumPy, Pillow and SciPy already co
 
 If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations. Restart ComfyUI and look under **image → Bravikron**.
 
-Version 1.3.0 is available from GitHub only. The ComfyUI Registry and ComfyUI Manager do not have it yet, so the Card Maker nodes cannot be installed from there.
+The Card Maker nodes are available from GitHub only. The ComfyUI Registry and ComfyUI Manager still have an older version without them.
 
 ## Compatibility
 
@@ -163,6 +163,10 @@ The original workflow was validated with ComfyUI 0.47.0, frontend 1.61.13, Pytho
 
 ## License and links
 
-Copyright © 2026 Bravikron Labs. The original Bravikron node source is distributed under the [MIT License](LICENSE), matching the current Civitai workflow archive. Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms. See the [v1.0.0 release](https://github.com/Bravikron/ComfyUI-Bravikron-Nodes/releases/tag/v1.0.0) for its original GPL-3.0 distribution. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 Bravikron Labs. All Python code except `frames.py` is under the [MIT License](LICENSE). The bundled fonts are under the SIL Open Font License 1.1.
+
+The Card Maker workflows, card lists and frames (`frames.py` and the designs it draws) have their own license: **Free for personal use. Not for sale, and not to be put behind a paywall.** Cards you make with this are free to use, print and share for personal, non-commercial purposes. Please do not sell them. The exact list is in [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+
+Earlier GPL-3.0 and MIT grants remain in effect for copies received under those terms. See the [v1.0.0 release](https://github.com/Bravikron/ComfyUI-Bravikron-Nodes/releases/tag/v1.0.0) for its original GPL-3.0 distribution. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 [Bravikron Labs website](https://bravikron.com) · [Bravikron on GitHub](https://github.com/Bravikron) · [RPG Icon Generator workflow on Civitai](https://civitai.com/models/3075741/bravikron-rpg-icon-generator-true-alpha-png?modelVersionId=3505154)
