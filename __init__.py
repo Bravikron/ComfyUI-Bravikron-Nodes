@@ -141,12 +141,52 @@ class BravikronFilmFinish:
         return (torch.stack(results),)
 
 
+class BravikronPixelGridCleaner:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "images": ("IMAGE",),
+            "grid_size": ("INT", {"default": 32, "min": 8, "max": 128, "step": 1,
+                                  "tooltip": "Pixels across the sprite. The image side must be a multiple of it."}),
+            "colors": ("INT", {"default": 24, "min": 0, "max": 256,
+                               "tooltip": "Most colours in the sprite. 0 = no limit."}),
+            "remove_background": ("BOOLEAN", {"default": True,
+                                              "tooltip": "Make a flat background transparent. Magenta works best."}),
+            "center": ("BOOLEAN", {"default": True, "tooltip": "Off keeps the position, for animation frames."}),
+            "padding": ("INT", {"default": 0, "min": 0, "max": 32,
+                                "tooltip": "Empty pixels added on every side. 32 with padding 2 gives 36 x 36."}),
+            "preview_scale": ("INT", {"default": 16, "min": 1, "max": 32, "tooltip": "Size of the enlarged copy."}),
+        }}
+
+    RETURN_TYPES = ("IMAGE", "IMAGE", "STRING")
+    RETURN_NAMES = ("sprite", "enlarged", "report")
+    FUNCTION = "clean"
+    CATEGORY = "image/Bravikron"
+    DESCRIPTION = "Turns generated pixel art into real pixels: one colour per pixel, transparent background, true size."
+
+    def clean(self, images, grid_size, colors, remove_background, center, padding, preview_scale):
+        import torch
+        from . import pixel
+        sprites, reports = [], []
+        for image in images:
+            rgb = (image.detach().cpu().numpy()[..., :3].clip(0, 1) * 255 + .5).astype(np.uint8)
+            sprite, report = pixel.clean(rgb, grid_size, colors, remove_background, center, padding)
+            sprites.append(sprite)
+            reports.append(report)
+        small = np.stack(sprites)
+        large = small.repeat(preview_scale, 1).repeat(preview_scale, 2)
+        small, large = (torch.from_numpy(x.astype(np.float32) / 255) for x in (small, large))
+        return small, large, "\n".join(reports)
+
+
 NODE_CLASS_MAPPINGS = {"IconForgeItemPrompt": IconForgeItemPrompt, "IconForgeReleaseExport": IconForgeReleaseExport,
-                       "BravikronFilmFinish": BravikronFilmFinish}
+                       "BravikronFilmFinish": BravikronFilmFinish,
+                       "BravikronPixelGridCleaner": BravikronPixelGridCleaner}
 NODE_DISPLAY_NAME_MAPPINGS = {
     "IconForgeItemPrompt": "Bravikron RPG Icons · Item Description",
     "IconForgeReleaseExport": "Bravikron RPG Icons · Padding and PNG Export",
     "BravikronFilmFinish": "Bravikron Film Finish",
+    "BravikronPixelGridCleaner": "Bravikron Pixel Grid Cleaner",
 }
 
 

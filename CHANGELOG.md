@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- New node **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`): turns generated pixel art into true-size sprites with a transparent background. Finds a shifted grid, takes one colour per cell and limits the palette.
+- No new dependencies. The other nodes are unchanged.
+
 ## 1.1.0
 
 - New node **Bravikron Film Finish** (`BravikronFilmFinish`): deterministic Retro Film and Instant Film looks on the CPU, with strength, grain, frame and scene controls and an optional depth input.

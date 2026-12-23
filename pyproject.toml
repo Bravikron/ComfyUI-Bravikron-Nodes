@@ -1,7 +1,7 @@
 [project]
 name = "bravikron-nodes"
-description = "Bravikron Labs custom nodes: CPU film looks (Film Finish), item prompts and transparent RPG icon PNG exports."
-version = "1.1.0"
+description = "Bravikron Labs custom nodes: CPU film looks (Film Finish), true pixel art sprites (Pixel Grid Cleaner), item prompts and transparent RPG icon PNG exports."
+version = "1.2.0"
 license = { file = "LICENSE" }
 dependencies = ["numpy", "Pillow", "scipy", "opencv-python-headless"]
 
