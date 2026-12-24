@@ -8,10 +8,10 @@ repository for the full text. No code is copied or adapted from GPL-licensed pro
 The fonts in the fonts directory are not covered by the MIT License. Each one is under the
 SIL Open Font License 1.1, with its licence text next to it.
 
-The Card Maker workflows, card lists and frames (frames.py and the designs it draws) are
-not covered by the MIT License.
-Free to use. The cards you make are yours: print them, share them or sell them,
-including the frame drawn on them. Please do not sell the workflows, card lists or
+The workflows, the card lists and the Card Maker frames (frames.py and the designs it
+draws) are not covered by the MIT License.
+Free to use. The cards and pictures you make are yours: use them, share them or
+sell them, including the frame drawn on the cards. Please do not sell the workflows, card lists or
 frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts
 have their own licenses.
 See LICENSE-ASSETS.md for the exact list.

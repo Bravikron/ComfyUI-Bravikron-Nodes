@@ -1,0 +1,377 @@
+{
+ "id": "5b7d1f0e-6a55-4a53-9d0c-ca2d3a4e0003",
+ "revision": 0,
+ "last_node_id": 7,
+ "last_link_id": 4,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Start here",
+   "widgets_values": [
+    "## Bravikron Film Finish\n\nNo model. Everything runs on the CPU.\n\n1. Upload a picture in **Your picture**.\n2. Press **Run**.\n\nYou get the same picture twice: **Retro Film** and **Instant Film** on a white card.\n\nTo use only one look, select the nodes of the other one and press Ctrl+B."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    360
+   ],
+   "size": [
+    400,
+    420
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "Your picture",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "BravikronFilmFinish",
+   "pos": [
+    500,
+    60
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "depth",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BravikronFilmFinish"
+   },
+   "title": "Retro Film",
+   "widgets_values": [
+    "Retro Film",
+    0.8,
+    true,
+    true,
+    "auto",
+    0.15,
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "mode": "Retro Film",
+    "strength": 0.8,
+    "grain": true,
+    "frame": true,
+    "scene": "auto",
+    "crop_top": 0.15,
+    "seed": 0,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 4,
+   "type": "BravikronFilmFinish",
+   "pos": [
+    500,
+    560
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "depth",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BravikronFilmFinish"
+   },
+   "title": "Instant Film",
+   "widgets_values": [
+    "Instant Film",
+    0.8,
+    true,
+    true,
+    "auto",
+    0.15,
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "mode": "Instant Film",
+    "strength": 0.8,
+    "grain": true,
+    "frame": true,
+    "scene": "auto",
+    "crop_top": 0.15,
+    "seed": 0,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 5,
+   "type": "SaveImage",
+   "pos": [
+    940,
+    60
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "title": "Retro Film: result",
+   "widgets_values": [
+    "Bravikron_Film/retro"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Bravikron_Film/retro"
+   }
+  },
+  {
+   "id": 6,
+   "type": "SaveImage",
+   "pos": [
+    940,
+    560
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "title": "Instant Film: result",
+   "widgets_values": [
+    "Bravikron_Film/instant"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Bravikron_Film/instant"
+   }
+  },
+  {
+   "id": 7,
+   "type": "MarkdownNote",
+   "pos": [
+    1420,
+    60
+   ],
+   "size": [
+    460,
+    400
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Settings",
+   "widgets_values": [
+    "## Settings\n\n`strength`: how strong the look is. 0 keeps the original colours. With Instant Film and `frame` on, 0 adds only the white card.\n\n`grain`: film grain on or off.\n\n`frame`: Instant Film only. Square crop on a white card. Off keeps the size of your picture.\n\n`crop_top`: Instant Film only. Where the square crop sits on a tall picture. 0 = top, 1 = bottom.\n\n`scene`: Retro Film only. **day** for outdoors, **night** for dark scenes, **flash** for a direct flash. **auto** uses flash when a depth map is connected, otherwise day.\n\n`depth`: only for the flash scene. It needs a depth map where near is bright. This workflow does not make one.\n\n`seed`: another number gives other grain and paper. The same number gives the same picture."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   4,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Your picture",
+   "bounding": [
+    20,
+    -10,
+    440,
+    810
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Film looks",
+   "bounding": [
+    480,
+    -10,
+    900,
+    1030
+   ],
+   "color": "#8a8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Help",
+   "bounding": [
+    1400,
+    -10,
+    500,
+    490
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.7,
+   "offset": [
+    40,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

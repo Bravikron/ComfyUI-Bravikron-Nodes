@@ -1,15 +1,66 @@
 # ComfyUI Bravikron Nodes
 
-Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transparent PNG exporter used by Bravikron RPG Icon Generator, the Film Finish node for film looks, the Pixel Grid Cleaner node for game-ready pixel art, and the Card Maker nodes for printable collectible cards.
+Six ComfyUI nodes that turn generated pictures into finished things: printable card decks, true-size pixel sprites, film looks and transparent game icons.
 
-| Node | Behavior |
+<table>
+<tr><th width="300">Example</th><th>Node</th></tr>
+<tr>
+<td width="300"><img src="docs/images/card-list.jpg" width="280" alt="A text list of nine cards next to the nine finished cards"></td>
+<td><b>Bravikron Card List</b><br><code>BravikronCardList</code><br><br>Reads a text list of cards and writes one prompt and one seed per card.</td>
+</tr>
+<tr>
+<td width="300"><img src="docs/images/card-maker.jpg" width="280" alt="Eight cards, one in every frame design"></td>
+<td><b>Bravikron Card Maker</b><br><code>BravikronCardMaker</code><br><br>Draws the finished cards in eight frame designs, a card back, 3 x 3 print sheets and shine animations. Works with generated or your own pictures.</td>
+</tr>
+<tr>
+<td width="300"><img src="docs/images/pixel-grid-cleaner.jpg" width="280" alt="An AI picture of a pixel cat and the same cat as a 32 x 32 sprite"></td>
+<td><b>Bravikron Pixel Grid Cleaner</b><br><code>BravikronPixelGridCleaner</code><br><br>Turns generated pixel art into a true-size sprite, for example 32 x 32, with one colour per pixel and a transparent background.</td>
+</tr>
+<tr>
+<td width="300"><img src="docs/images/film-finish.jpg" width="280" alt="A dog in the Retro Film look and a deer in the Instant Film look on a white card"></td>
+<td><b>Bravikron Film Finish</b><br><code>BravikronFilmFinish</code><br><br>Gives any picture a Retro Film or Instant Film look, with strength, grain and a white card frame.</td>
+</tr>
+<tr>
+<td width="300"><img src="docs/images/rpg-item-description.jpg" width="280" alt="Six game items made from descriptions"></td>
+<td><b>Bravikron RPG Icons · Item Description</b><br><code>IconForgeItemPrompt</code><br><br>Combines the description of an item with a fixed style and a magenta background, so a set of icons looks the same.</td>
+</tr>
+<tr>
+<td width="300"><img src="docs/images/rpg-png-export.jpg" width="280" alt="Eighteen icons at 32 and 64 pixels on a light and a dark background"></td>
+<td><b>Bravikron RPG Icons · Padding and PNG Export</b><br><code>IconForgeReleaseExport</code><br><br>Cuts the item out of the magenta background and saves transparent PNGs from 32 to 768 px.</td>
+</tr>
+</table>
+
+All six nodes run on the CPU. A model is needed only to generate the pictures. The film examples were made with our [film LoRAs](https://civitai.com/models/3082007) and this node together.
+
+## Install
+
+From your ComfyUI directory:
+
+```sh
+git clone --branch v2.0.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
+```
+
+Use the Python interpreter that runs ComfyUI. Restart ComfyUI and look under **image → Bravikron**.
+
+NumPy, Pillow and SciPy already come with ComfyUI. The only extra package is `opencv-python-headless`, and only Film Finish uses it: every other node loads and works without it.
+
+**ComfyUI Manager and the ComfyUI Registry:** check the version before you install. Version 1.1.0 has only Film Finish and the two RPG icon nodes. Pixel Grid Cleaner, Card List and Card Maker are missing there. If you see no newer version than 1.1.0, install from GitHub.
+
+If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations.
+
+## Example workflows
+
+They are in [`workflows/`](workflows) and use only built-in ComfyUI nodes and this package.
+
+| File | Needs |
 | --- | --- |
-| **Bravikron RPG Icons · Item Description** (`IconForgeItemPrompt`) | Combines an item description with a fixed style and magenta-background prompt. |
-| **Bravikron RPG Icons · Padding and PNG Export** (`IconForgeReleaseExport`) | Accepts one 768 × 768 image on a uniform magenta background. Extracts the silhouette, removes magenta spill and writes true-alpha RGBA PNGs. Choose 32, 64, 128, 256, 512, the 768 master, or all sizes. Outputs go to `ComfyUI/output/IconForge/`. |
-| **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`) | Turns generated pixel art into a true-size sprite, for example 32 × 32, with one colour per pixel and a transparent background. |
-| **Bravikron Card List** (`BravikronCardList`) | Reads a text list of cards and writes one prompt and one seed per card. |
-| **Bravikron Card Maker** (`BravikronCardMaker`) | Draws finished collectible cards in eight frame designs, a card back, 3 x 3 print sheets and shine animations on the CPU. Works with generated or your own pictures. |
-| **Bravikron Film Finish** (`BravikronFilmFinish`) | CPU film look on any image: Retro Film or Instant Film, with strength, grain on/off and, for Instant Film, a white card frame on/off. The Retro Film flash scene needs a depth map. |
+| `Bravikron_Film_Finish.json` | No model. One picture. |
+| `Bravikron_Pixel_Grid_Cleaner.json` | No model. One square picture of pixel art. |
+| `Bravikron_Cards_From_Your_Own_Pictures.json` | No model. One picture per card. |
+| `Bravikron_Card_Maker_Krea2_Turbo.json` | Krea 2 Turbo and, if you like, any Krea 2 LoRA. The examples use [Chibi Sticker Style](https://civitai.com/models/3090224) and [Cozy Storybook Style](https://civitai.com/models/3089350). |
+
+The Krea 2 workflow made nine cards in 3 min 27 s on an RTX 5060 Ti 16 GB with ComfyUI 0.48.2 on Windows 11, with a peak of about 15 GB of video memory in use on the whole system. Less memory was not tested.
 
 ## Card Maker
 
@@ -120,15 +171,6 @@ No model is needed. Open `workflows/Bravikron_Cards_From_Your_Own_Pictures.json`
 
 For more cards, copy a picture node, connect it to the next free input of **Pictures in order** and add a line to the list. The number of pictures and lines must match.
 
-### Workflows
-
-| File | Needs |
-| --- | --- |
-| `Bravikron_Card_Maker_Krea2_Turbo.json` | Krea 2 Turbo and, if you like, any Krea 2 LoRA. The examples use [Chibi Sticker Style](https://civitai.com/models/3090224) and [Cozy Storybook Style](https://civitai.com/models/3089350). |
-| `Bravikron_Cards_From_Your_Own_Pictures.json` | No model. |
-
-Both use only built-in ComfyUI nodes and this package. The Krea 2 workflow made nine cards in 3 min 27 s on an RTX 5060 Ti 16 GB with ComfyUI 0.48.2 on Windows 11, with a peak of about 15 GB of video memory in use on the whole system. Less memory was not tested.
-
 ### Fonts
 
 The cards use ten bundled font families, all under the SIL Open Font License 1.1. All of them have Latin and Cyrillic letters. The licence text of each one is next to it in [`fonts/`](fonts).
@@ -150,7 +192,7 @@ The cards use ten bundled font families, all under the SIL Open Font License 1.1
 
 Image models draw pixel art as large soft squares, and the squares are sometimes shifted by half a cell. A plain resize then mixes neighbouring colours and leaves a tinted outline. This node looks for the grid first, takes the main colour of every cell, removes the flat background and gives a sprite in its real size.
 
-Connect the decoded image to `images`, then save `sprite` and `enlarged` with two Save Image nodes. Both are RGBA. Runs on the CPU in about a second per image.
+Open `workflows/Bravikron_Pixel_Grid_Cleaner.json`, or connect the decoded image to `images` and save `sprite` and `enlarged` with two Save Image nodes. Both are RGBA. Runs on the CPU in about a second per image.
 
 | Input | Values | Notes |
 | --- | --- | --- |
@@ -165,7 +207,7 @@ The `report` output gives the sprite size, the grid offset and the number of unc
 
 ## Film Finish
 
-Connect any image to `images`. The node runs on the CPU and gives the same result for the same input and seed.
+Open `workflows/Bravikron_Film_Finish.json`, or connect any image to `images`. The node runs on the CPU and gives the same result for the same input and seed.
 
 | Input | Values | Notes |
 | --- | --- | --- |
@@ -178,20 +220,12 @@ Connect any image to `images`. The node runs on the CPU and gives the same resul
 | `seed` | integer | Grain and paper texture. |
 | `depth` (optional) | IMAGE, near = bright | Needed for the flash scene, for example from Depth Anything 3 Mono Large (Apache-2.0). No model is bundled. |
 
-## Install
+## RPG icon nodes
 
-From your ComfyUI directory:
+These two nodes belong to the [Bravikron RPG Icon Generator](https://civitai.com/models/3075741) workflow.
 
-```sh
-git clone --branch v2.0.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
-python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
-```
-
-Use the Python interpreter that runs ComfyUI. NumPy, Pillow and SciPy already come with ComfyUI. The only extra package is `opencv-python-headless`, and only Film Finish uses it: every other node loads and works without it.
-
-If you already installed the bundled `BravikronIconForgeRelease` folder, move it outside `custom_nodes` to avoid duplicate node registrations. Restart ComfyUI and look under **image → Bravikron**.
-
-The Card Maker nodes are available from GitHub only. The ComfyUI Registry and ComfyUI Manager still have an older version without them.
+- **Item Description** adds a fixed style and a magenta background to your description. Connect it to the text encoder.
+- **Padding and PNG Export** accepts one 768 × 768 image on a uniform magenta background. It extracts the silhouette, removes magenta spill and writes true-alpha RGBA PNGs. Choose 32, 64, 128, 256, 512, the 768 master, or all sizes. Outputs go to `ComfyUI/output/IconForge/`.
 
 ## Compatibility
 
@@ -201,9 +235,9 @@ The original workflow was validated with ComfyUI 0.47.0, frontend 1.61.13, Pytho
 
 Copyright © 2026 Bravikron Labs. All Python code except `frames.py` is under the [MIT License](LICENSE). The bundled fonts are under the SIL Open Font License 1.1.
 
-The Card Maker workflows, card lists and frames (`frames.py` and the designs it draws) have their own license:
+All workflows, the card lists and the Card Maker frames (`frames.py` and the designs it draws) have their own license:
 
-> Free to use. The cards you make are yours: print them, share them or sell them, including the frame drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses.
+> Free to use. The cards and pictures you make are yours: use them, share them or sell them, including the frame drawn on the cards. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses.
 
 The exact list is in [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 

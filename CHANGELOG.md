@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1
+
+- Two small example workflows that need no model: `Bravikron_Film_Finish.json` and `Bravikron_Pixel_Grid_Cleaner.json`.
+- New README opening with a picture for every node, and Install near the top.
+- The README now names every node that is missing from version 1.1.0 in the ComfyUI Registry: Pixel Grid Cleaner, Card List and Card Maker.
+- Icon, banner and a description of all six nodes for the ComfyUI Registry.
+- The two new workflows are under the same terms as the Card Maker workflows: free to use, please do not sell them or put them behind a paywall. [LICENSE-ASSETS.md](LICENSE-ASSETS.md) lists them and now speaks about cards and pictures: both are yours to use, share or sell.
+- The nodes, fonts, card lists and Card Maker workflows are unchanged.
+
 ## 2.0.0
 
 - Six new original frames for the Card Maker, next to Storybook and Arcane: Cyber Neon, Pixel Quest, Gothic Horror, Ocean Depths, Wild Forest and Winter Holiday. Each has four rarities, its own layout, picture window, card back, symbols and colours. They are under the same terms as the first two frames, see [LICENSE-ASSETS.md](LICENSE-ASSETS.md).

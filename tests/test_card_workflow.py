@@ -8,6 +8,8 @@ from .helpers import ROOT, load, part
 
 
 class Checks:
+    ours = ("BravikronCardList", "BravikronCardMaker")
+
     def setUp(self):
         self.flow = json.loads((ROOT / "workflows" / self.file).read_text(encoding="utf-8"))
         self.nodes = {n["id"]: n for n in self.flow["nodes"]}
@@ -24,20 +26,23 @@ class Checks:
             self.assertEqual(self.nodes[source]["outputs"][out]["type"], kind)
 
     def test_our_nodes_match_their_code(self):
-        for kind in ("BravikronCardList", "BravikronCardMaker"):
-            node, code = self.one(kind), load().NODE_CLASS_MAPPINGS[kind]
+        found = [n for n in self.nodes.values() if n["type"].startswith(("Bravikron", "IconForge"))]
+        self.assertEqual({n["type"] for n in found}, set(self.ours))
+        for node in found:
+            code = load().NODE_CLASS_MAPPINGS[node["type"]]
             self.assertEqual([(o["name"], o["type"]) for o in node["outputs"]],
-                             list(zip(code.RETURN_NAMES, code.RETURN_TYPES)))
+                             list(zip(getattr(code, "RETURN_NAMES", code.RETURN_TYPES), code.RETURN_TYPES)))
             named = node["widgets_values_named"]
+            self.assertEqual(node["widgets_values"], list(named.values()))
             for name, (options, *_) in code.INPUT_TYPES()["required"].items():
                 if isinstance(options, list):
                     self.assertIn(named[name], options)
-                elif options in ("STRING", "INT", "BOOLEAN"):
+                elif options in ("STRING", "INT", "FLOAT", "BOOLEAN"):
                     self.assertIn(name, named)
 
     def test_only_core_and_bravikron_nodes(self):
         self.assertLessEqual({n["type"] for n in self.nodes.values()} - self.core,
-                             {"BravikronCardList", "BravikronCardMaker"})
+                             set(self.ours))
 
 
 class Krea2(Checks, unittest.TestCase):
@@ -65,6 +70,41 @@ class OwnPictures(Checks, unittest.TestCase):
         sources = [self.nodes[link[1]] for link in self.flow["links"] if link[0] in wired]
         self.assertEqual([n["type"] for n in sources], ["LoadImage"] * len(cards))
         self.assertEqual([n["title"] for n in sources], [f"Picture for card {i}" for i in range(1, len(cards) + 1)])
+
+
+class NoModelExample(Checks):
+    """The two small examples: one picture in, saved pictures out, every widget in the order of the node code."""
+
+    def test_widgets_follow_the_order_of_the_code(self):
+        for node in (n for n in self.nodes.values() if n["type"] in self.ours):
+            inputs = load().NODE_CLASS_MAPPINGS[node["type"]].INPUT_TYPES()["required"]
+            expected = []
+            for name in inputs:
+                if inputs[name][0] != "IMAGE":
+                    expected += [name, "control_after_generate"] if name == "seed" else [name]
+            self.assertEqual(list(node["widgets_values_named"]), expected)
+
+    def test_starts_from_the_comfyui_example_picture(self):
+        self.assertEqual(self.one("LoadImage")["widgets_values"], ["example.png", "image"])
+
+
+class FilmFinish(NoModelExample, unittest.TestCase):
+    file = "Bravikron_Film_Finish.json"
+    ours = ("BravikronFilmFinish",)
+    core = {"LoadImage", "SaveImage", "MarkdownNote"}
+
+    def test_one_node_for_each_look(self):
+        looks = [n["widgets_values_named"]["mode"] for n in self.nodes.values() if n["type"] in self.ours]
+        self.assertEqual(looks, ["Retro Film", "Instant Film"])
+
+
+class PixelGridCleaner(NoModelExample, unittest.TestCase):
+    file = "Bravikron_Pixel_Grid_Cleaner.json"
+    ours = ("BravikronPixelGridCleaner",)
+    core = {"LoadImage", "SaveImage", "PreviewAny", "MarkdownNote"}
+
+    def test_sprite_enlarged_and_report_are_used(self):
+        self.assertTrue(all(o["links"] for o in self.one("BravikronPixelGridCleaner")["outputs"]))
 
 
 if __name__ == "__main__":

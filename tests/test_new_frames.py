@@ -305,7 +305,7 @@ class Options(unittest.TestCase):
     def test_the_bundled_workflows_use_the_new_settings(self):
         inputs = load().NODE_CLASS_MAPPINGS["BravikronCardMaker"].INPUT_TYPES()
         order = [k for part_ in ("required", "optional") for k in inputs[part_] if k not in ("images", "cards")]
-        for path in (ROOT / "workflows").glob("*.json"):
+        for path in (ROOT / "workflows").glob("Bravikron_Card*.json"):
             nodes = json.loads(path.read_text(encoding="utf-8"))["nodes"]
             node = next(n for n in nodes if n["type"] == "BravikronCardMaker")
             self.assertEqual(list(node["widgets_values_named"]), order, path.name)

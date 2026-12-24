@@ -4,7 +4,9 @@
 import re
 import unittest
 
-from .helpers import ROOT, part
+from PIL import Image
+
+from .helpers import ROOT, load, part
 
 TEXT = {".py", ".md", ".txt", ".json", ".toml", ""}
 
@@ -31,6 +33,24 @@ class Release(unittest.TestCase):
                 text = path.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"\b[A-Za-z]:[\\/]+(?!/)[A-Za-z]|/Users/|/home/|styles[\\/]", text), path.name)
 
+    def test_readme_pictures_exist_and_every_node_is_listed(self):
+        readme = self.read("README.md")
+        pictures = re.findall(r'src="([^"]+)"', readme)
+        self.assertEqual(len(pictures), 6)
+        for picture in pictures:
+            self.assertTrue((ROOT / picture).is_file(), picture)
+        for kind in load().NODE_CLASS_MAPPINGS:
+            self.assertIn(f"<code>{kind}</code>", readme)
+        for path in (ROOT / "workflows").iterdir():
+            self.assertIn(f"`{path.name}`", readme)
+
+    def test_registry_icon_and_banner(self):
+        for name, fits in (("Icon", lambda w, h: w == h <= 400), ("Banner", lambda w, h: w * 9 == h * 21)):
+            url = re.search(rf'^{name} = "(.+)"', self.read("pyproject.toml"), re.M)[1]
+            path = url.split("/ComfyUI-Bravikron-Nodes/main/")[1]
+            with Image.open(ROOT / path) as picture:
+                self.assertTrue(fits(*picture.size), name)
+
     def test_card_lists_are_valid(self):
         lists = sorted((ROOT / "card_lists").glob("*.txt"))
         self.assertEqual(len(lists), 3)
@@ -51,8 +71,8 @@ class Release(unittest.TestCase):
             self.assertIn(f"**{style}**", covered)
 
     def test_licence_texts_say_the_same(self):
-        terms = ("Free to use. The cards you make are yours: print them, share them or sell them, including the frame "
-                 "drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put "
+        terms = ("Free to use. The cards and pictures you make are yours: use them, share them or sell them, including "
+                 "the frame drawn on the cards. Please do not sell the workflows, card lists or frame designs themselves, and do not put "
                  "them behind a paywall. Models, LoRAs and fonts have their own licenses.")
         for name in ("LICENSE-ASSETS.md", "README.md", "NOTICE"):
             self.assertIn(terms, " ".join(self.read(name).split()), name)

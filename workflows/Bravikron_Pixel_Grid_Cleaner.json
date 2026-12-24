@@ -1,0 +1,347 @@
+{
+ "id": "5b7d1f0e-6a55-4a53-9d0c-ca2d3a4e0004",
+ "revision": 0,
+ "last_node_id": 7,
+ "last_link_id": 4,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Start here",
+   "widgets_values": [
+    "## Bravikron Pixel Grid Cleaner\n\nNo model. Everything runs on the CPU.\n\n1. Upload AI pixel art in **Your pixel art**. It must be square, for example 1024 x 1024.\n2. Set `grid_size` to the number of pixels across the drawing.\n3. Press **Run**.\n\nThe sprite is saved in its real size, for example 32 x 32, with a transparent background."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    360
+   ],
+   "size": [
+    400,
+    420
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "Your pixel art",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "BravikronPixelGridCleaner",
+   "pos": [
+    500,
+    60
+   ],
+   "size": [
+    380,
+    270
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sprite",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "enlarged",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BravikronPixelGridCleaner"
+   },
+   "title": "Pixel Grid Cleaner",
+   "widgets_values": [
+    32,
+    24,
+    true,
+    true,
+    0,
+    16
+   ],
+   "widgets_values_named": {
+    "grid_size": 32,
+    "colors": 24,
+    "remove_background": true,
+    "center": true,
+    "padding": 0,
+    "preview_scale": 16
+   }
+  },
+  {
+   "id": 4,
+   "type": "PreviewAny",
+   "pos": [
+    500,
+    400
+   ],
+   "size": [
+    380,
+    170
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 2
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "Report",
+   "widgets_values": []
+  },
+  {
+   "id": 5,
+   "type": "SaveImage",
+   "pos": [
+    940,
+    60
+   ],
+   "size": [
+    420,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "title": "Sprite, real size",
+   "widgets_values": [
+    "Bravikron_Sprites/sprite"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Bravikron_Sprites/sprite"
+   }
+  },
+  {
+   "id": 6,
+   "type": "SaveImage",
+   "pos": [
+    940,
+    480
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "title": "Sprite, enlarged",
+   "widgets_values": [
+    "Bravikron_Sprites/enlarged"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Bravikron_Sprites/enlarged"
+   }
+  },
+  {
+   "id": 7,
+   "type": "MarkdownNote",
+   "pos": [
+    1420,
+    60
+   ],
+   "size": [
+    460,
+    400
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Settings",
+   "widgets_values": [
+    "## Settings\n\n`grid_size`: pixels across the sprite. The side of your picture must be a multiple of it, with at least 8 picture pixels for every sprite pixel. For 32 use 1024 x 1024.\n\n`colors`: most colours in the sprite. 0 = no limit.\n\n`remove_background`: makes a flat background transparent. Magenta works best.\n\n`center`: puts the sprite in the middle. Turn it off for animation frames, so they keep their position.\n\n`padding`: empty pixels on every side. 32 with padding 2 gives 36 x 36.\n\n`preview_scale`: size of the enlarged copy.\n\n**Read the report.** Many unclear cells mean that the picture is not on a clean grid. Try another seed in your image model.\n\nDetails smaller than one cell are lost. Parts of the drawing in the background colour become transparent."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   2,
+   4,
+   0,
+   "STRING"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   3,
+   1,
+   6,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Your pixel art",
+   "bounding": [
+    20,
+    -10,
+    440,
+    810
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Sprite",
+   "bounding": [
+    480,
+    -10,
+    900,
+    950
+   ],
+   "color": "#8a8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Help",
+   "bounding": [
+    1400,
+    -10,
+    500,
+    490
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.7,
+   "offset": [
+    40,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

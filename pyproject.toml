@@ -1,8 +1,9 @@
 [project]
 name = "bravikron-nodes"
-description = "Bravikron Labs custom nodes: printable collectible cards from a text list (Card Maker), CPU film looks (Film Finish), true pixel art sprites (Pixel Grid Cleaner), item prompts and transparent RPG icon PNG exports."
-version = "2.0.0"
+description = "Six nodes that turn generated pictures into finished things: printable collectible cards from a text list (Card List, Card Maker), true-size pixel art sprites (Pixel Grid Cleaner), film looks (Film Finish) and transparent RPG icons (Item Description, PNG Export). All six run on the CPU."
+version = "2.0.1"
 license = { text = "MIT for all Python code except frames.py. frames.py, the workflows and the card lists are under LICENSE-ASSETS.md. SIL OFL 1.1 for the fonts." }
+keywords = ["card maker", "trading cards", "print", "pixel art", "sprite", "film look", "transparent png", "game assets"]
 dependencies = ["numpy", "Pillow", "scipy", "opencv-python-headless"]
 
 [project.urls]
@@ -13,3 +14,5 @@ Homepage = "https://bravikron.com"
 [tool.comfy]
 PublisherId = "bravikron"
 DisplayName = "Bravikron Nodes"
+Icon = "https://raw.githubusercontent.com/Bravikron/ComfyUI-Bravikron-Nodes/main/docs/images/icon.png"
+Banner = "https://raw.githubusercontent.com/Bravikron/ComfyUI-Bravikron-Nodes/main/docs/images/banner.png"
