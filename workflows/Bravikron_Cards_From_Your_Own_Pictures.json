@@ -405,12 +405,12 @@
    "id": 23,
    "type": "MarkdownNote",
    "pos": [
-    1960,
+    1980,
     60
    ],
    "size": [
     540,
-    1230
+    450
    ],
    "flags": {},
    "order": 9,
@@ -431,12 +431,12 @@
    "id": 24,
    "type": "MarkdownNote",
    "pos": [
-    2530,
-    60
+    1980,
+    560
    ],
    "size": [
-    460,
-    1230
+    540,
+    420
    ],
    "flags": {},
    "order": 10,
@@ -548,10 +548,10 @@
    "id": 4,
    "title": "Help: frames and settings",
    "bounding": [
-    1940,
+    1960,
     -10,
-    1070,
-    1330
+    580,
+    1010
    ],
    "color": "#b58b2a",
    "font_size": 24,
