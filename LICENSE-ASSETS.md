@@ -15,6 +15,7 @@ Card lists:
 
 - `card_lists/chibi_fantasy_animals.txt`
 - `card_lists/cozy_storybook_animals.txt`
+- `card_lists/winter_holiday_animals.txt`
 
 Card Maker frames, both the code that draws them and the designs, including the card backs:
 

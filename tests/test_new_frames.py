@@ -275,14 +275,45 @@ class Options(unittest.TestCase):
             shown = options[0].get("default", kind[0] if isinstance(kind, list) else None)
             self.assertEqual(code[name].default, (shown,), name)
 
-    def test_saved_workflows_run_unchanged(self):
+    def test_workflows_saved_with_version_1_3_run_unchanged(self):
+        for shine in (9, 3):  # the settings of the two workflows of version 1.3.2
+            old = {"frame": "Storybook", "crop": "center", "backdrop": "auto", "paper": "A4", "bleed": True, "shine_card": shine,
+                   "filename_prefix": "cards/old"}
+            result = run(9, **old)
+            self.assertEqual(set(self.files(result)), {*(f"card_{i:02}.png" for i in range(1, 10)), "card_back.png",
+                                                       "sheet_A4_1.png", f"shine_{shine:02}.webp"})
+            self.assertNotIn("WARNING", result["result"][3])
+
+    def test_the_report_warns_about_small_card_texts(self):
+        node = load().NODE_CLASS_MAPPINGS["BravikronCardMaker"]
+        grey = [torch.full((1, 64, 64, 3), .5) for _ in range(3)]
+        deck = [card(name="Brief Bruno"), card(name="Говорещият Горан", text=CYRILLIC * 8), card(name="Silent Sam", text="")]
+        for style in ("Storybook", "Pixel Quest"):
+            report = node().make(grey, [deck], [style], ["center"], ["off"], ["A4"], [False], [0], ["cards/small"])["result"][3]
+            warnings = [line for line in report.splitlines() if line.startswith("WARNING")]
+            self.assertEqual(len(warnings), 1, report)
+            self.assertRegex(warnings[0], r'card 2 "Говорещият Горан" is only [2-4]\.\d points in print')
+
+    def test_the_warning_starts_under_five_points(self):
+        for style in frames.STYLES:
+            sizes = {n: cards.points((LATIN * 12)[:n].strip(), style) for n in (60, 250, 500, 900)}
+            self.assertGreaterEqual(sizes[60], 6, style)
+            self.assertGreaterEqual(sizes[250], cards.READABLE, style)
+            self.assertLess(sizes[500], cards.READABLE, style)
+            self.assertEqual(sizes[900], cards.fit_text((LATIN * 12)[:900].strip(), style)[0].size * .24)
+
+    def test_the_bundled_workflows_use_the_new_settings(self):
+        inputs = load().NODE_CLASS_MAPPINGS["BravikronCardMaker"].INPUT_TYPES()
+        order = [k for part_ in ("required", "optional") for k in inputs[part_] if k not in ("images", "cards")]
         for path in (ROOT / "workflows").glob("*.json"):
-            node = next(n for n in json.loads(path.read_text(encoding="utf-8"))["nodes"] if n["type"] == "BravikronCardMaker")
-            old = dict(node["widgets_values_named"], filename_prefix="cards/old", paper="A4", frame="Pixel Quest")
-            self.assertNotIn("legendary_shine", old)
-            shown = self.files(run(9, **old))
-            self.assertEqual(set(shown), {*(f"card_{i:02}.png" for i in range(1, 10)), "card_back.png", "sheet_A4_1.png",
-                                          f"shine_{old['shine_card']:02}.webp"})
+            nodes = json.loads(path.read_text(encoding="utf-8"))["nodes"]
+            node = next(n for n in nodes if n["type"] == "BravikronCardMaker")
+            self.assertEqual(list(node["widgets_values_named"]), order, path.name)
+            self.assertEqual(node["widgets_values"], list(node["widgets_values_named"].values()))
+            self.assertIn(node["widgets_values_named"]["legendary_shine"], cards.STRENGTHS)
+            notes = "\n".join(n["widgets_values"][0] for n in nodes if n["type"] == "MarkdownNote")
+            for name in (*(f"**{s}**" for s in frames.STYLES), *(f"`{k}`" for k in inputs["optional"])):
+                self.assertIn(name, notes, path.name)
 
     def test_every_legendary_card_shines_with_the_chosen_strength(self):
         node, change = load().NODE_CLASS_MAPPINGS["BravikronCardMaker"], {}

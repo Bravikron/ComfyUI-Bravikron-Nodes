@@ -8,6 +8,9 @@
 - `back_text` and `back_as_qr`: a few words or a QR code on the card back.
 - `pixel_picture`: Pixel Quest puts the picture on the same pixel grid as the frame.
 - Long card texts get smaller letters and closer lines before they are refused. Every text that fits Storybook and Arcane fits the new frames too.
+- The report warns about every card whose text is smaller than 5 points in print, with the name of the card.
+- New card list `winter_holiday_animals.txt` with nine heroes for the Winter Holiday frame.
+- Both workflows have the new settings, a description of the eight frames and a note about every new setting.
 - All new inputs are optional and come after the old ones. Workflows and card lists from 1.3 work without changes, and Storybook and Arcane cards look the same as before.
 - Seven more bundled font families under the SIL Open Font License 1.1. No new dependencies. The other nodes are unchanged.
 

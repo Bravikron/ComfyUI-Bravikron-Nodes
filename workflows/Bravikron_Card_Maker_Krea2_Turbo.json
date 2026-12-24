@@ -1,7 +1,7 @@
 {
  "id": "5b7d1f0e-6a55-4a53-9d0c-ca2d3a4e0001",
  "revision": 0,
- "last_node_id": 22,
+ "last_node_id": 24,
  "last_link_id": 15,
  "nodes": [
   {
@@ -13,7 +13,7 @@
    ],
    "size": [
     560,
-    250
+    290
    ],
    "flags": {},
    "order": 0,
@@ -25,7 +25,7 @@
    },
    "title": "Start here",
    "widgets_values": [
-    "## Bravikron Card Maker\n\n1. Write your cards, one per line.\n2. Pick your LoRA in group 2 and type its trigger word in the list node.\n3. Press **Run** once. All pictures are made one at a time.\n\n`Name | Rarity | Attack | Defense | Card text | Picture prompt`\n\nRarity: Common, Rare, Epic, Legendary. Lines with `#` are ignored."
+    "## Bravikron Card Maker 2\n\n1. Write your cards, one per line.\n2. Pick your LoRA in group 2 and type its trigger word in the list node.\n3. Press **Run** once. All pictures are made one at a time.\n\n`Name | Rarity | Attack | Defense | Card text | Picture prompt`\n\nRarity: Common, Rare, Epic, Legendary. Lines with `#` are ignored.\n\nReady lists are in the folder `card_lists`. Copy the trigger and the style prompt from the top of the list too."
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -35,11 +35,11 @@
    "type": "BravikronCardList",
    "pos": [
     40,
-    360
+    390
    ],
    "size": [
     560,
-    620
+    590
    ],
    "flags": {},
    "order": 1,
@@ -559,7 +559,7 @@
    },
    "title": "Good to know",
    "widgets_values": [
-    "**Try the other frame:** change `frame` and press Run again. The pictures stay as they are and only the cards are drawn again.\n\n**New picture for the whole set:** change `seed` in the list node.\n\n**Ready pictures, no model:** use the workflow *Cards from your own pictures*.\n\n**Printing:** print the sheets at 100 percent, without *fit to page*, and cut at the marks. The report has the real bleed.\n\nFiles are in `output/Bravikron_Cards/`, every run in a new folder."
+    "**Try another frame:** change `frame` and press Run again. The pictures stay as they are and only the cards are drawn again.\n\n**New picture for the whole set:** change `seed` in the list node.\n\n**Ready pictures, no model:** use the workflow *Cards from your own pictures*.\n\n**Printing:** print the sheets at 100 percent, without *fit to page*, and cut at the marks. The report has the real bleed.\n\nFiles are in `output/Bravikron_Cards/`, every run in a new folder."
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -573,7 +573,7 @@
    ],
    "size": [
     520,
-    770
+    1010
    ],
    "flags": {},
    "order": 14,
@@ -624,8 +624,15 @@
     "auto",
     "A4",
     true,
-    9,
-    "Bravikron_Cards/set"
+    0,
+    "Bravikron_Cards/set",
+    "medium",
+    1,
+    0,
+    "",
+    "",
+    false,
+    true
    ],
    "widgets_values_named": {
     "frame": "Storybook",
@@ -633,8 +640,15 @@
     "backdrop": "auto",
     "paper": "A4",
     "bleed": true,
-    "shine_card": 9,
-    "filename_prefix": "Bravikron_Cards/set"
+    "shine_card": 0,
+    "filename_prefix": "Bravikron_Cards/set",
+    "legendary_shine": "medium",
+    "number_from": 1,
+    "set_size": 0,
+    "set_name": "",
+    "back_text": "",
+    "back_as_qr": false,
+    "pixel_picture": true
    }
   },
   {
@@ -642,11 +656,11 @@
    "type": "PreviewAny",
    "pos": [
     2080,
-    880
+    1120
    ],
    "size": [
     520,
-    110
+    170
    ],
    "flags": {},
    "order": 15,
@@ -664,6 +678,58 @@
    },
    "title": "Report",
    "widgets_values": []
+  },
+  {
+   "id": 23,
+   "type": "MarkdownNote",
+   "pos": [
+    2640,
+    60
+   ],
+   "size": [
+    540,
+    1230
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "The 8 frames",
+   "widgets_values": [
+    "## The 8 frames\n\nPick one in `frame`. Each frame has its own card back, icons and four rarities. The colours and the ornaments get richer from Common to Legendary.\n\n**Storybook**: carved wood, a ribbon, old paper and winter flowers. Good for fairy tales and cozy sets.\n\n**Arcane**: dark blue cloth, folded metal and glowing signs. Good for magic and classic fantasy.\n\n**Cyber Neon**: dark metal, light tubes and a night city. The name is at the top left. Good for sci-fi.\n\n**Pixel Quest**: an old game screen on a real pixel grid. The numbers are at the top. The picture becomes pixel art too.\n\n**Gothic Horror**: a pointed stone arch, bat wings, roses and coffins. Burning candles show the rarity. Good for vampires and ghosts.\n\n**Ocean Depths**: a round ship window, corals and shells. Pearls show the rarity. Good for sea stories.\n\n**Wild Forest**: twisted branches, birch bark, ferns and mushrooms. Epic and Legendary cards get antlers. Good for animals and nature.\n\n**Winter Holiday**: a snowy gingerbread house on a knitted sweater. Bells show the rarity. Good for gifts.\n\n**Which part of the picture is seen?** Ocean Depths, Wild Forest and Gothic Horror have round windows, so keep the hero in the middle. The roof of Winter Holiday covers the top corners: leave some space above the head."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 24,
+   "type": "MarkdownNote",
+   "pos": [
+    3210,
+    60
+   ],
+   "size": [
+    460,
+    1230
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "New settings",
+   "widgets_values": [
+    "## New settings in version 2\n\nAll of them are optional.\n\n`legendary_shine`: a looping shine animation (WebP) for every Legendary card. Choose off, light, medium or strong. The PNG files for print have no shine.\n\n`number_from`: number of the first card. With 1 the cards get 001/009, 002/009 and so on. 0 = no numbers.\n\n`set_size`: how many cards the whole set has. 0 = the number of the last card in this list.\n\n`set_name`: a short name next to the number, for example *Whispering Wood*.\n\n`back_text`: a few words or a link for the card back. Empty = only the ornament.\n\n`back_as_qr`: prints `back_text` as a QR code. Keep links under 60 letters, so the squares stay large enough for a phone.\n\n`pixel_picture`: only for Pixel Quest. Off keeps the picture smooth.\n\n**Long texts** get smaller letters until they fit. The report warns you when a card text is under 5 points in print. That is hard to read on paper."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
   }
  ],
  "links": [
@@ -835,9 +901,22 @@
     2060,
     -10,
     560,
-    1010
+    1330
    ],
    "color": "#8a8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "Help: frames and settings",
+   "bounding": [
+    2620,
+    -10,
+    1070,
+    1330
+   ],
+   "color": "#b58b2a",
    "font_size": 24,
    "flags": {}
   }

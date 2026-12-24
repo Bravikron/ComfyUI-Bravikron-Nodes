@@ -316,6 +316,10 @@ class BravikronCardMaker:
         def tensor(items):
             return torch.from_numpy(np.stack([np.asarray(x) for x in items]).astype(np.float32) / 255)
         report = [f"{len(done)} card{'s' * (len(done) > 1)}, {len(pages)} print sheet{'s' * (len(pages) > 1)}"]
+        for i, card in enumerate(data, 1):
+            if card["text"] and (size := maker.points(card["text"], frame)) < maker.READABLE:
+                report.append(f"WARNING: the text of card {i} \"{card['name']}\" is only {size:.1f} points in print. Under "
+                              f"{maker.READABLE} points is hard to read on paper. Make this text shorter.")
         if bleed:
             report += [f"{name}: bleed {maker.bleed_of(name) / 300 * 25.4:.2f} mm on every side" for name in papers]
         if painted:

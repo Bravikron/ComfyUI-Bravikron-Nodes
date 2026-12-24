@@ -27,6 +27,7 @@ FIRST = ("Storybook", "Arcane")  # frames of version 1.3: their text must stay e
 SMALLEST = 12  # pixels, about 3 points in print
 SMALLEST_NAME = 28  # 11 pixels when the card is shown 300 pixels wide
 LARGEST_TEXT = 38
+READABLE = 5  # points in print: a smaller card text gets a warning in the report
 ONE_LINE_NAME = 36  # smaller than this, a name gets two lines and a taller banner
 LINE = 1.2  # line height, holds descenders and Cyrillic accents
 TIGHT = 1.08  # line height for very long texts
@@ -273,6 +274,11 @@ def fit_text(text, style):
     if not found:
         raise ValueError(f"card text is too long to print ({len(text)} letters): '{text[:40]}...'")
     return found
+
+
+def points(text, style):
+    """Size of the card text in print."""
+    return fit_text(text, style)[0].size * 72 / 300
 
 
 def fit_name(name, style):

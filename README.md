@@ -29,10 +29,10 @@ Queen Marigold | Legendary | 12 | 10 | When she roars, the whole forest blooms. 
 - Attack and Defense are whole numbers from 0 to 999.
 - Card text may be empty. The other fields may not.
 - Empty lines and lines starting with `#` are ignored.
-- Names and texts can use Latin and Cyrillic letters. They shrink and wrap to fit, and nothing is ever cut off. A long name gets two lines and a taller banner. Up to about 250 letters are easy to read. Around 1000 letters still fit, but they are only 2.5 points high in print.
+- Names and texts can use Latin and Cyrillic letters. They shrink and wrap to fit, and nothing is ever cut off. A long name gets two lines and a taller banner. Up to about 250 letters keep a readable size. Around 1000 letters still fit, but they are only about 3 points in print. The `report` names every card whose text is under 5 points.
 - A bad line, or a name that is still too long, stops the run with its line number and the reason.
 
-Two ready lists with nine cards each are in [`card_lists/`](card_lists).
+Three ready lists with nine cards each are in [`card_lists/`](card_lists): chibi fantasy animals, cozy storybook animals and winter holiday animals. The winter list is made for the Winter Holiday frame.
 
 ### Bravikron Card List
 

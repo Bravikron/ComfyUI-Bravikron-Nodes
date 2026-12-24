@@ -65,7 +65,8 @@ class CardList(unittest.TestCase):
 
     def test_bundled_lists_are_ready_to_paste(self):
         lists = sorted((ROOT / "card_lists").glob("*.txt"))
-        self.assertEqual([p.name for p in lists], ["chibi_fantasy_animals.txt", "cozy_storybook_animals.txt"])
+        self.assertEqual([p.name for p in lists], ["chibi_fantasy_animals.txt", "cozy_storybook_animals.txt",
+                                                   "winter_holiday_animals.txt"])
         for path in lists:
             self.assertEqual(len(cards.parse(path.read_text(encoding="utf-8"))), 9)
 

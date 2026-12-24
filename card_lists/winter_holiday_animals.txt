@@ -1,0 +1,14 @@
+# Winter holiday animals, made for the Winter Holiday frame
+# LoRA: Chibi Sticker Style, Krea 2 version, https://civitai.com/models/3090224
+# trigger: CHIBISTICKER STYLE
+# style_prompt: one cute fantasy animal hero, full body, in the middle of the picture, open space above the head, detailed winter scenery background from edge to edge, soft light, no text
+# Name | Rarity | Attack | Defense | Card text | Picture prompt
+Tilda Mittenpaw | Common | 2 | 5 | Knits one mitten for every friend she meets. | a red panda knitter with a thick cream wool scarf, holding two wooden knitting needles and a red ball of yarn, cozy cabin room with a frosty window
+Bruno Cocoabelly | Common | 3 | 6 | His cup never gets cold and never gets empty. | a chubby brown bear cub in a green knitted sweater, holding a big mug of steaming cocoa, snowy wooden porch with warm string lights
+Pello Icewhistle | Common | 4 | 3 | Slides first and asks questions later. | a small penguin in a yellow scarf riding a wooden sled, snowy hill with pine trees, bright blue sky
+Runa Lanternfrost | Rare | 5 | 7 | Follow her light and you will be home before dark. | a white arctic fox guide in a blue hooded cape, holding a glowing brass lantern, snowy forest path at night
+Otto Bellwhisker | Rare | 6 | 6 | When he rings his bell, even the storm stops to listen. | a friendly walrus with a big mustache and a red vest, holding a golden hand bell, frozen harbor with little wooden boats
+Fenna Pinethrow | Rare | 8 | 3 | Can throw a snowball around two corners. | a red squirrel with pine cone shoulder armor, holding a round snowball, snow fort in a pine forest
+Velka Snowstep | Epic | 9 | 6 | Nobody hears her coming. The snow keeps her secret. | a snow leopard scout in a silver and purple cloak, walking on a mountain ridge, green and purple northern lights in the night sky
+Old Hollyhorn | Epic | 5 | 10 | Remembers every winter there ever was, and forgives them all. | a shaggy brown musk ox elder with holly leaves and red berries on his horns, holding a wooden staff, snowy stone circle at sunset
+Lumi Starkeeper | Legendary | 11 | 12 | On the longest night of the year she hangs every star back in its place. | a white ermine star keeper in a midnight blue velvet cloak with golden trim, holding a glowing golden star in both paws, snowy mountain top under a sky full of stars

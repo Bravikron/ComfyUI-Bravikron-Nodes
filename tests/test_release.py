@@ -33,7 +33,7 @@ class Release(unittest.TestCase):
 
     def test_card_lists_are_valid(self):
         lists = sorted((ROOT / "card_lists").glob("*.txt"))
-        self.assertEqual(len(lists), 2)
+        self.assertEqual(len(lists), 3)
         for path in lists:
             self.assertEqual(len(part("cards").parse(path.read_text(encoding="utf-8"))), 9, path.name)
 
