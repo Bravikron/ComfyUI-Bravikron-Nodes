@@ -1,4 +1,4 @@
 numpy
 Pillow
 scipy
-opencv-python-headless
+# Film Finish needs OpenCV too, but a second OpenCV build would overwrite the one you have. See README, Install.

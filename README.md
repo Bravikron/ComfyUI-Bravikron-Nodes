@@ -37,13 +37,23 @@ All six nodes run on the CPU. A model is needed only to generate the pictures. T
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v2.0.1 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v2.0.2 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 
 Use the Python interpreter that runs ComfyUI. Restart ComfyUI and look under **image → Bravikron**.
 
-NumPy, Pillow and SciPy already come with ComfyUI. The only extra package is `opencv-python-headless`, and only Film Finish uses it: every other node loads and works without it.
+NumPy, Pillow and SciPy already come with ComfyUI.
+
+**OpenCV:** only Film Finish needs it. It uses the OpenCV you already have: `opencv-python`, `opencv-contrib-python` or a headless build. Many node packs install one. All of these builds write to the same folder, and adding a second one can break the first, so this package never installs OpenCV by itself.
+
+If you have none, every other node still works, and Film Finish shows the exact command for your Python:
+
+```sh
+python -m pip install opencv-python-headless
+```
+
+Run it only if `python -m pip list` shows no package that starts with `opencv`.
 
 **ComfyUI Manager and the ComfyUI Registry:** check the version before you install. Version 1.1.0 has only Film Finish and the two RPG icon nodes. Pixel Grid Cleaner, Card List and Card Maker are missing there. If you see no newer version than 1.1.0, install from GitHub.
 

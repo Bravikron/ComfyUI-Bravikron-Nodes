@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- The package no longer installs `opencv-python-headless`. All OpenCV builds write to the same folder, so adding it next to `opencv-python` or `opencv-contrib-python` could break the OpenCV that other nodes use. Film Finish now uses the build you already have. If there is none, it says which command to run.
+- The nodes, workflows, fonts and card lists are unchanged.
+
 ## 2.0.1
 
 - Two small example workflows that need no model: `Bravikron_Film_Finish.json` and `Bravikron_Pixel_Grid_Cleaner.json`.

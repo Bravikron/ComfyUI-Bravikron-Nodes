@@ -3,8 +3,9 @@
 
 """Deterministic CPU film looks: Retro Film (direct flash, warm cast, halation, grain) and
 Instant Film (faded colour, lifted blacks, soft focus, white card). Images are BGR float arrays inside."""
-import cv2
 import numpy as np
+
+from .cv import cv2
 
 RETRO, INSTANT = "Retro Film", "Instant Film"
 SCENES = ["auto", "flash", "day", "night"]

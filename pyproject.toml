@@ -1,10 +1,10 @@
 [project]
 name = "bravikron-nodes"
 description = "Six nodes that turn generated pictures into finished things: printable collectible cards from a text list (Card List, Card Maker), true-size pixel art sprites (Pixel Grid Cleaner), film looks (Film Finish) and transparent RPG icons (Item Description, PNG Export). All six run on the CPU."
-version = "2.0.1"
+version = "2.0.2"
 license = { text = "MIT for all Python code except frames.py. frames.py, the workflows and the card lists are under LICENSE-ASSETS.md. SIL OFL 1.1 for the fonts." }
 keywords = ["card maker", "trading cards", "print", "pixel art", "sprite", "film look", "transparent png", "game assets"]
-dependencies = ["numpy", "Pillow", "scipy", "opencv-python-headless"]
+dependencies = ["numpy", "Pillow", "scipy"]
 
 [project.urls]
 Repository = "https://github.com/Bravikron/ComfyUI-Bravikron-Nodes"
