@@ -215,10 +215,11 @@ class BravikronCardList:
 class BravikronCardMaker:
     @classmethod
     def INPUT_TYPES(cls):
+        from .frames import STYLES
         return {"required": {
             "images": ("IMAGE", {"tooltip": "One picture per card, in the order of the list."}),
             "cards": ("BRAVIKRON_CARDS",),
-            "frame": (["Storybook", "Arcane"],),
+            "frame": (list(STYLES),),
             "crop": (["center", "top", "bottom"], {"tooltip": "Part of a tall picture to keep."}),
             "backdrop": (["auto", "off"], {"tooltip": "auto paints a soft background in the rarity colour when a "
                                                       "picture has a plain white one. Other pictures stay as they are."}),
@@ -229,6 +230,23 @@ class BravikronCardMaker:
             "shine_card": ("INT", {"default": 0, "min": 0, "max": 999,
                                    "tooltip": "Number of the card that gets a looping holographic WebP. 0 = none."}),
             "filename_prefix": ("STRING", {"default": "Bravikron_Cards/set"}),
+        }, "optional": {  # new inputs go at the end, so workflows saved with older versions keep their values
+            "legendary_shine": (["off", "light", "medium", "strong"], {
+                "tooltip": "Saves a looping holographic WebP for every Legendary card. A card chosen with shine_card "
+                           "uses the same strength, or medium when this is off."}),
+            "number_from": ("INT", {"default": 0, "min": 0, "max": 9999,
+                                    "tooltip": "Number of the first card, printed at the foot: 007/054. 0 = no numbers."}),
+            "set_size": ("INT", {"default": 0, "min": 0, "max": 9999,
+                                 "tooltip": "Number of cards in the whole set. 0 = the number of the last card in this "
+                                            "list."}),
+            "set_name": ("STRING", {"default": "", "tooltip": "Name of the set at the foot of every card. Empty = none."}),
+            "back_text": ("STRING", {"default": "", "tooltip": "A few words or a link for the card back. Empty = only "
+                                                               "the ornament."}),
+            "back_as_qr": ("BOOLEAN", {"default": False, "label_on": "QR code", "label_off": "text",
+                                       "tooltip": "Prints back_text as a QR code. Up to 180 bytes."}),
+            "pixel_picture": ("BOOLEAN", {"default": True,
+                                          "tooltip": "Only for Pixel Quest: puts the picture on the same pixel grid "
+                                                     "as the frame."}),
         }}
 
     INPUT_IS_LIST = True
@@ -240,31 +258,40 @@ class BravikronCardMaker:
     CATEGORY = "image/Bravikron"
     DESCRIPTION = "Draws finished cards, the card back and 3 x 3 print sheets, and saves them at 300 DPI."
 
-    def make(self, images, cards, frame, crop, backdrop, paper, bleed, shine_card, filename_prefix):
+    def make(self, images, cards, frame, crop, backdrop, paper, bleed, shine_card, filename_prefix,
+             legendary_shine=("off",), number_from=(0,), set_size=(0,), set_name=("",), back_text=("",),
+             back_as_qr=(False,), pixel_picture=(True,)):
         import torch
         from . import cards as maker, frames
         frame, crop, backdrop, paper, bleed, shine_card, prefix = (
             x[0] for x in (frame, crop, backdrop, paper, bleed, shine_card, filename_prefix))
+        legendary_shine, number_from, set_size, set_name, back_text, back_as_qr, pixel_picture = (
+            x[0] for x in (legendary_shine, number_from, set_size, set_name, back_text, back_as_qr, pixel_picture))
         data, pictures = cards[0], [image for batch in images for image in batch]
         if len(pictures) != len(data):
             raise ValueError(f"Card Maker got {len(pictures)} pictures for {len(data)} cards. Connect one picture per "
                              "line of the card list.")
         if shine_card > len(data):
             raise ValueError(f"shine_card is {shine_card}, but the list has {len(data)} cards. Use 0 for no animation.")
+        last = number_from + len(data) - 1
+        if number_from and 0 < set_size < last:
+            raise ValueError(f"set_size is {set_size}, but the last card gets number {last}. Use a larger set_size, a "
+                             "smaller number_from, or 0 to count this list.")
         output = Path(folder_paths.get_output_directory()).resolve()
         base = (output / prefix.strip()).resolve()
         if output not in base.parents:
             raise ValueError("filename_prefix must be a folder name inside the ComfyUI output folder.")
 
+        back = maker.back(frame, back_text, back_as_qr)  # first, because a text that is too long stops here
         full, painted = [], []
         for number, (card, picture) in enumerate(zip(data, pictures), 1):
             image = Image.fromarray((picture.detach().cpu().numpy()[..., :3].clip(0, 1) * 255 + .5).astype(np.uint8))
             if backdrop == "auto":
-                image, changed = maker.backdrop(image, card["rarity"])
+                image, changed = maker.backdrop(image, card["rarity"], frame)
                 painted += [str(number)] * changed
-            full.append(maker.draw_full(card, image, frame, crop))
-        done = [frames.cut(image) for image in full]
-        back = frames.back(frame)
+            label = maker.label_of(number_from and number_from + number - 1, set_size or last, set_name)
+            full.append(maker.draw_full(card, image, frame, crop, label, pixel_picture))
+        done = [frames.cut(image, frame in frames.GRIDS) for image in full]
         papers = [name for name in maker.PAPERS if name in paper]
         pages = {f"{name.replace(' ', '_')}_{i}": page for name in papers
                  for i, page in enumerate(maker.sheets(full if bleed else done, name, bleed), 1)}
@@ -278,9 +305,13 @@ class BravikronCardMaker:
         for name, image in files.items():
             image.save(run / f"{name}.png", dpi=(300, 300))
         shown = [f"{name}.png" for name in files]
-        if shine_card:
-            shown.append(f"shine_{shine_card:02}.webp")
-            maker.save_shine(maker.shine(done[shine_card - 1], frame), run / shown[-1])
+        shining = {shine_card} - {0}
+        if legendary_shine != "off":
+            shining |= {i for i, card in enumerate(data, 1) if card["rarity"] == "Legendary"}
+        strength = "medium" if legendary_shine == "off" else legendary_shine
+        for i in sorted(shining):
+            shown.append(f"shine_{i:02}.webp")
+            maker.save_shine(maker.shine(done[i - 1], frame, strength=strength), run / shown[-1])
 
         def tensor(items):
             return torch.from_numpy(np.stack([np.asarray(x) for x in items]).astype(np.float32) / 255)

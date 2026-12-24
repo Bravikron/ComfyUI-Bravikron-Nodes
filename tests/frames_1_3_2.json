@@ -1,0 +1,184 @@
+{
+ "used": {
+  "names": [
+   "Bramble Quillhart",
+   "Великият пазител на Шепнещата планина Лиско",
+   "Рижко"
+  ],
+  "texts": [
+   "Short.",
+   "Guards the old oak and never forgets a friend.",
+   "Всеки приятел до него получава щит от жива кора и лекува раните си. Всеки приятел до него получава щит от жива кора и лекува раните си. Всеки приятел до него получава щит от жива кора и лекува раните си. Всеки приятел до него получава щит от жива кора и лекува раните си. Всеки приятел до него получава щит от жива кора и лекува раните си. ",
+   "The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. The keeper of the deep wood raises a shield of living bark and every friend beside it heals. "
+  ]
+ },
+ "cards": {
+  "Storybook Common": [
+   "876032b4371abf3017ad3419996c378d5a18a05f00a05f00a05f008f5c184e9f1b00f70800f70800f708489c1a472f860000fe0000fe0000fe432c856f603d969775999a7494967577653f967449dfcaa1ddc89fe0cba1a37c4c81572b764c2c80613a72492a8b5c2d",
+   "8f6034c62b15cf2513c128139666368867138b74008b74008b740084661239af1b00f20d00f20d00f20d33ab193525a10000ff0000ff0000ff3021a06a64468e90749192728c8e72696547a6895eeddab0e7d4aaeddaafab8c5e7d572c6b472d78613f68442b7e562b"
+  ],
+  "Storybook Rare": [
+   "8e6534b43d25bf3723af3a259869368066218f70008f70008f7000876822509d3100e51a00e51a00e51a4a9a304c3a8b090ff20a10f1090ef146388c6760558890908b918f858d8e6e665c97764cd5c099d1bf9bd5c099a47c4c83592c77553d7e6f6c73533e8d5d2d",
+   "956637c63221cf2c1fc2302195623579741e7887007887007887007a761e3dab3400df2000df2000df2034a7323b31a7080df4090ff2080df3342ea8616463818a8d838b8d7c868a5e6569a78b61e0cda5dac7a0e0cda4ac8d607f5a2e6d544275737b68504280582d"
+  ],
+  "Storybook Epic": [
+   "876132b73b28bc3836b03827996c37915d26a05f00a05f00a05f00925f2656a22f00f70800f70800f708509f2c4e34920100ff0100fe0100ff4c33967a55579c7998a18490997795845a5e97744cc7b28dccb796c7b28ea27b4b83582c7a533f926170754e3e8c5c2d",
+   "8f6135c93025cb2e34c42d249666378c6a238b74008b74008b740089692243b23000f20d00f20d00f20d3bae2c3d2aae0100ff0100ff0100ff3a28b2775568937097997c90906e9379556da58760d3bf99d3c09ad3c099a9895d80582d704f448e63816b4b437f572c"
+  ],
+  "Storybook Legendary": [
+   "876132b9421dc5421db33f1b996c3797631aa05f00a05f00a05f0098641a5ea91f00f70800f70800f70857a41c553a830101fe0101fd0101fd553b848a5438b17966b27c66b0796695593a967347c7b28cceb990c6b18ba27b4a81572b82572cac6e2c7f53278f5e2e",
+   "906134cc3719d53819c734169666369371158b74008b74008b74008f6f144cba1e00f20d00f20d00f20d42b41b44319e0101fe0101fe0101fe43319f8c543fae7568ae7665ab74678f533ea38559d0bd97d1bd97cfbc96a8885a7d582d79542eac733076502883592d"
+  ],
+  "Storybook back": [
+   "90763e8953258d58288c572786703b975b27935a288d662f995f2a8c5626945a2785632e95673092692d925b278c5c288f64309a945a9a682f8a59268a54248e662b98662d86612d895425865123965c28916830965c298251247b67378d5627955c298853267c6837"
+  ],
+  "Arcane Common": [
+   "56343890232689322e912428553033774524b44b00b44b00b44b0074401f21992400ff0000ff0000ff001f982220298f0012ed0012ed0012ed1e278d3533423a386b3d3b6e39376a323040282833242738292c3c25273827283438353a3c39413b3a4439343b37353b",
+   "783333ae1e1fa52e28af1f2177302e7c541d9f60009f60009f6000774f151eb51e00ff0000ff0000ff001ab2191c24aa000ef1000ef1000ef11921a638344a3c39733e3b753a3871332f46282935202538262b3e2025382627343d3739403a3e3e3b423d36393b3639"
+  ],
+  "Arcane Rare": [
+   "563d4a902b35863b4c912d36543a476c56349d62009d62009d620068522f229d3700fa0500fa0500fa05209c35232a9e0001fd0001fd0001fd21289c393f4e464959474a59454858343a49272b3a2f3346363a4d2f3346272b3b393e4b3c41503c4253393e4d373c4a",
+   "78404cae272fa23848ae282f753c486e6a2d8877008877008877006864261fb63600f50a00f50a00f50a1bb2311f27b90001fe0001fe0001fe1c22b53f4555474b5e484c5e474a5d373d4d282d3d2c304434384b2c3145262a3b3d424f4045533e45553d42513b404d"
+  ],
+  "Arcane Epic": [
+   "59384b9428379136529529385835497d4938b44b00b44b00b44b007a45332b9a3900ff0000ff0000ff002a99372a2da10012ed0012ed0012ed292ba03a385633336e43437e34346f3634532a2c3d3e41543d40533f4154292b3d3a3a4c3f3e514040553b394e39394a",
+   "7c3a4db22431ae334eb225327b374c8359319f60009f60009f60007e532a29b63500ff0000ff0000ff0025b3302729bd000ef1000ef1000ef12525b93d3a612e2e704140822f2f7138345b2e30424044574043564044562b2d403f3d50444255434157403d533c3b4d"
+  ],
+  "Arcane Legendary": [
+   "603d379b2e27a03e289c2f28623b31875024b44b00b44b00b44b00844c1f36a32300ff0000ff0000ff0035a22136368b0012ed0012ed0012ed343489433d4043416c47436f43406b40393e323238424351414250424451323139413d38454140484343433d393f3c3a",
+   "854033b92a20bf3b21ba2a21883e2c8d601d9f60009f60009f6000895b1535c01d00ff0000ff0000ff0031bc183333a5000ef1000ef1000ef1302fa2473f46434072454273423e70423a4238383f3f43554044563f435534343c4941374d463f4d45404c4238453e38"
+  ],
+  "Arcane back": [
+   "60533e3132393c394634353c61533a36353a34344256465d37364435353836363c493e594a425851455f353337443d42463e588360784740594842473b3a3f51455e4a41594d425d38373e37373b373543594a6132314031313561513831323836324033343b5c4f39"
+  ]
+ },
+ "text": {
+  "Storybook": [
+   [
+    38,
+    [
+     "Short."
+    ]
+   ],
+   [
+    38,
+    [
+     "Guards the old oak and",
+     "never forgets a friend."
+    ]
+   ],
+   [
+    21,
+    [
+     "Всеки приятел до него получава щит от жива кора и лекува",
+     "раните си. Всеки приятел до него получава щит от жива кора и",
+     "лекува раните си. Всеки приятел до него получава щит от",
+     "жива кора и лекува раните си. Всеки приятел до него",
+     "получава щит от жива кора и лекува раните си. Всеки приятел",
+     "до него получава щит от жива кора и лекува раните си."
+    ]
+   ],
+   [
+    17,
+    [
+     "The keeper of the deep wood raises a shield of living bark and every friend beside",
+     "it heals. The keeper of the deep wood raises a shield of living bark and every",
+     "friend beside it heals. The keeper of the deep wood raises a shield of living bark",
+     "and every friend beside it heals. The keeper of the deep wood raises a shield of",
+     "living bark and every friend beside it heals. The keeper of the deep wood raises a",
+     "shield of living bark and every friend beside it heals. The keeper of the deep",
+     "wood raises a shield of living bark and every friend beside it heals. The keeper of",
+     "the deep wood raises a shield of living bark and every friend beside it heals."
+    ]
+   ]
+  ],
+  "Arcane": [
+   [
+    38,
+    [
+     "Short."
+    ]
+   ],
+   [
+    38,
+    [
+     "Guards the old oak and",
+     "never forgets a friend."
+    ]
+   ],
+   [
+    21,
+    [
+     "Всеки приятел до него получава щит от жива кора и лекува",
+     "раните си. Всеки приятел до него получава щит от жива кора и",
+     "лекува раните си. Всеки приятел до него получава щит от",
+     "жива кора и лекува раните си. Всеки приятел до него",
+     "получава щит от жива кора и лекува раните си. Всеки приятел",
+     "до него получава щит от жива кора и лекува раните си."
+    ]
+   ],
+   [
+    16,
+    [
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals.",
+     "The keeper of the deep wood raises a shield of living bark and every friend beside it heals."
+    ]
+   ]
+  ]
+ },
+ "names": {
+  "Storybook": [
+   [
+    46,
+    [
+     "Bramble Quillhart"
+    ],
+    false
+   ],
+   [
+    35,
+    [
+     "Великият пазител на",
+     "Шепнещата планина Лиско"
+    ],
+    true
+   ],
+   [
+    46,
+    [
+     "Рижко"
+    ],
+    false
+   ]
+  ],
+  "Arcane": [
+   [
+    46,
+    [
+     "Bramble Quillhart"
+    ],
+    false
+   ],
+   [
+    37,
+    [
+     "Великият пазител на",
+     "Шепнещата планина Лиско"
+    ],
+    true
+   ],
+   [
+    46,
+    [
+     "Рижко"
+    ],
+    false
+   ]
+  ]
+ }
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0
+
+- Six new original frames for the Card Maker, next to Storybook and Arcane: Cyber Neon, Pixel Quest, Gothic Horror, Ocean Depths, Wild Forest and Winter Holiday. Each has four rarities, its own layout, picture window, card back, symbols and colours. They are under the same terms as the first two frames, see [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+- `legendary_shine`: a light, medium or strong looping shine for every Legendary card.
+- `number_from`, `set_size` and `set_name`: a small line at the foot of the card, for example 007/054 · Whispering Wood.
+- `back_text` and `back_as_qr`: a few words or a QR code on the card back.
+- `pixel_picture`: Pixel Quest puts the picture on the same pixel grid as the frame.
+- Long card texts get smaller letters and closer lines before they are refused. Every text that fits Storybook and Arcane fits the new frames too.
+- All new inputs are optional and come after the old ones. Workflows and card lists from 1.3 work without changes, and Storybook and Arcane cards look the same as before.
+- Seven more bundled font families under the SIL Open Font License 1.1. No new dependencies. The other nodes are unchanged.
+
 ## 1.3.2
 
 - Clearer license for the Card Maker workflows, card lists and frames (`frames.py` and the designs it draws). It replaces the terms published with 1.3.1: "Free to use. The cards you make are yours: print them, share them or sell them, including the frame drawn on them. Please do not sell the workflows, card lists or frame designs themselves, and do not put them behind a paywall. Models, LoRAs and fonts have their own licenses."

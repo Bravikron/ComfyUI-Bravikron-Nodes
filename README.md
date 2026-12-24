@@ -8,7 +8,7 @@ Bravikron Labs custom nodes for ComfyUI. They supply the item prompt and transpa
 | **Bravikron RPG Icons · Padding and PNG Export** (`IconForgeReleaseExport`) | Accepts one 768 × 768 image on a uniform magenta background. Extracts the silhouette, removes magenta spill and writes true-alpha RGBA PNGs. Choose 32, 64, 128, 256, 512, the 768 master, or all sizes. Outputs go to `ComfyUI/output/IconForge/`. |
 | **Bravikron Pixel Grid Cleaner** (`BravikronPixelGridCleaner`) | Turns generated pixel art into a true-size sprite, for example 32 × 32, with one colour per pixel and a transparent background. |
 | **Bravikron Card List** (`BravikronCardList`) | Reads a text list of cards and writes one prompt and one seed per card. |
-| **Bravikron Card Maker** (`BravikronCardMaker`) | Draws finished collectible cards, a card back, 3 x 3 print sheets and a shine animation on the CPU. Works with generated or your own pictures. |
+| **Bravikron Card Maker** (`BravikronCardMaker`) | Draws finished collectible cards in eight frame designs, a card back, 3 x 3 print sheets and shine animations on the CPU. Works with generated or your own pictures. |
 | **Bravikron Film Finish** (`BravikronFilmFinish`) | CPU film look on any image: Retro Film or Instant Film, with strength, grain on/off and, for Instant Film, a white card frame on/off. The Retro Film flash scene needs a depth map. |
 
 ## Card Maker
@@ -29,7 +29,7 @@ Queen Marigold | Legendary | 12 | 10 | When she roars, the whole forest blooms. 
 - Attack and Defense are whole numbers from 0 to 999.
 - Card text may be empty. The other fields may not.
 - Empty lines and lines starting with `#` are ignored.
-- Names and texts can use Latin and Cyrillic letters. They shrink and wrap to fit. A long name gets two lines and a taller banner.
+- Names and texts can use Latin and Cyrillic letters. They shrink and wrap to fit, and nothing is ever cut off. A long name gets two lines and a taller banner. Up to about 250 letters are easy to read. Around 1000 letters still fit, but they are only 2.5 points high in print.
 - A bad line, or a name that is still too long, stops the run with its line number and the reason.
 
 Two ready lists with nine cards each are in [`card_lists/`](card_lists).
@@ -49,13 +49,13 @@ Connect `prompts` to the text encoder, `seeds` to the sampler and `cards` to the
 
 ### Bravikron Card Maker
 
-`BravikronCardMaker` draws the cards on the CPU and saves everything in a new folder inside `ComfyUI/output/`: every card, the card back and the print sheets as PNG, and the shine card as WebP.
+`BravikronCardMaker` draws the cards on the CPU and saves everything in a new folder inside `ComfyUI/output/`: every card, the card back and the print sheets as PNG, and the shining cards as WebP.
 
 | Input | Values | Notes |
 | --- | --- | --- |
 | `images` | IMAGE | One picture per card, in the order of the list. |
 | `cards` | from Card List | |
-| `frame` | Storybook, Arcane | Both are original designs drawn by code. |
+| `frame` | see Frames | Eight original designs drawn by code. |
 | `crop` | center, top, bottom | Part of a tall picture to keep. Pictures are never stretched. |
 | `backdrop` | auto, off | auto paints a soft background in the rarity colour when a picture has a plain white one. Only white connected to the picture edges changes. Characters without a clear outline are left alone. |
 | `paper` | A4, US Letter, A4 + US Letter | See Print and bleed. |
@@ -63,7 +63,36 @@ Connect `prompts` to the text encoder, `seeds` to the sampler and `cards` to the
 | `shine_card` | 0 to 999 | Number of the card that gets a looping holographic WebP, 500 x 700 px. 0 = none. |
 | `filename_prefix` | text | Folder name inside the output folder. |
 
-Cards are 750 x 1050 px with transparent rounded corners. Pictures of 1120 x 1008 fit the window of both frames almost without cropping.
+These inputs are optional. Without them the node works exactly as in version 1.3, so older workflows and lists need no change.
+
+| Optional input | Values | Notes |
+| --- | --- | --- |
+| `legendary_shine` | off, light, medium, strong | Saves a looping holographic WebP for every Legendary card. A card chosen with `shine_card` uses the same strength, or medium when this is off. The PNG files for print have no shine. |
+| `number_from` | 0 to 9999 | Number of the first card, printed at the foot of the card: 007/054. 0 = no numbers. |
+| `set_size` | 0 to 9999 | Cards in the whole set, the number after the slash. 0 = the number of the last card in the list. |
+| `set_name` | text | Name of the set at the foot of every card, with or without a number. |
+| `back_text` | text | A few words or a link in the middle of the card back. Empty = only the ornament. |
+| `back_as_qr` | text, QR code | Prints `back_text` as a QR code, up to 180 bytes. It is made on your computer, without any service. |
+| `pixel_picture` | on, off | Pixel Quest only: puts the picture on the same pixel grid as the frame. |
+
+Cards are 750 x 1050 px with rounded corners, transparent outside. Pictures of 1120 x 1008 fit the windows almost without cropping. Keep faces near the middle for the frames with a round or pointed window.
+
+### Frames
+
+Every frame has its own layout, picture window, card back, symbols for attack and defense, and colours for the four rarities.
+
+| Frame | Look | Rarity is shown by |
+| --- | --- | --- |
+| Storybook | Carved wood, ribbon, paper and winter flowers | the metal and a large gem |
+| Arcane | Midnight cloth, folded metal and glowing signs | the metal and small gems |
+| Cyber Neon | Graphite plates, light tubes and a city at night | light bars and the light around the card |
+| Pixel Quest | A game screen on a strict grid of 250 x 350 large pixels | stars, sky and stone |
+| Gothic Horror | Pointed stone arch, bat wings, damask and coffins | burning candles |
+| Ocean Depths | Porthole, corals, kelp, shells and mother-of-pearl | pearls |
+| Wild Forest | Hollow of twisted branches, birch bark, ferns and mushrooms | drops of amber, antlers for Epic and Legendary |
+| Winter Holiday | Snowy gingerbread house on a knitted pullover | bells |
+
+The first card of every rarity takes 1 to 20 seconds because its frame is painted from scratch. The next cards with the same frame are quick. Very long texts on Pixel Quest use smaller pixels than the rest of the card.
 
 ### Print and bleed
 
@@ -102,13 +131,20 @@ Both use only built-in ComfyUI nodes and this package. The Krea 2 workflow made 
 
 ### Fonts
 
-The cards use three bundled fonts, unmodified, all under the SIL Open Font License 1.1. The licence text of each one is next to it in [`fonts/`](fonts).
+The cards use ten bundled font families, all under the SIL Open Font License 1.1. All of them have Latin and Cyrillic letters. The licence text of each one is next to it in [`fonts/`](fonts).
 
 | Font | Used for | Licence |
 | --- | --- | --- |
 | Yeseva One | Storybook names, numbers | [YesevaOne-OFL.txt](fonts/YesevaOne-OFL.txt) |
 | Alegreya SC | Arcane names | [AlegreyaSC-OFL.txt](fonts/AlegreyaSC-OFL.txt) |
 | Alegreya Sans | Card text | [AlegreyaSans-OFL.txt](fonts/AlegreyaSans-OFL.txt) |
+| Jura | Cyber Neon names | [Jura-OFL.txt](fonts/Jura-OFL.txt) |
+| Oswald | Cyber Neon numbers | [Oswald-OFL.txt](fonts/Oswald-OFL.txt) |
+| Rubik | Cyber Neon and Pixel Quest text, Pixel Quest names and numbers, Winter Holiday numbers | [Rubik-OFL.txt](fonts/Rubik-OFL.txt) |
+| Kurale | Gothic Horror names and numbers | [Kurale-OFL.txt](fonts/Kurale-OFL.txt) |
+| Philosopher | Ocean Depths names and numbers | [Philosopher-OFL.txt](fonts/Philosopher-OFL.txt) |
+| Alice | Wild Forest names | [Alice-OFL.txt](fonts/Alice-OFL.txt) |
+| Amatic SC | Winter Holiday names | [AmaticSC-OFL.txt](fonts/AmaticSC-OFL.txt) |
 
 ## Pixel Grid Cleaner
 
@@ -147,7 +183,7 @@ Connect any image to `images`. The node runs on the CPU and gives the same resul
 From your ComfyUI directory:
 
 ```sh
-git clone --branch v1.3.2 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
+git clone --branch v2.0.0 https://github.com/Bravikron/ComfyUI-Bravikron-Nodes.git custom_nodes/ComfyUI-Bravikron-Nodes
 python -m pip install -r custom_nodes/ComfyUI-Bravikron-Nodes/requirements.txt
 ```
 

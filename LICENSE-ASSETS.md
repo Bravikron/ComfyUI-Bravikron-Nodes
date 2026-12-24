@@ -21,10 +21,16 @@ Card Maker frames, both the code that draws them and the designs, including the 
 - `frames.py`
 - **Storybook**
 - **Arcane**
+- **Cyber Neon**
+- **Pixel Quest**
+- **Gothic Horror**
+- **Ocean Depths**
+- **Wild Forest**
+- **Winter Holiday**
 
 ## What this does not cover
 
 - All Python code except `frames.py` is under the [MIT License](LICENSE).
 - The fonts in `fonts/` are under the SIL Open Font License 1.1. The license text is next to each font.
 
-These terms start with version 1.3.2 and replace the ones published with version 1.3.1. Copies of version 1.3.0 keep the terms they came with.
+These terms start with version 1.3.2 and replace the ones published with version 1.3.1. Copies of version 1.3.0 keep the terms they came with. The six frames added in version 2.0.0 are under the same terms as Storybook and Arcane.
